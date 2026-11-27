@@ -62,7 +62,7 @@ internal class AndroidStreamingEnhancementProcessor(
         progress.emit(EnhancementStage.LOADING, LOADING_PERCENT)
 
         val accumulator = AudioFeatureAccumulator()
-        val analysisResult = decoderFactory().decode(source) { chunk ->
+        decoderFactory().decode(source) { chunk ->
             accumulator.addInterleaved(chunk.samples, chunk.channels)
             progress.emit(
                 EnhancementStage.ANALYZING,
@@ -73,8 +73,8 @@ internal class AndroidStreamingEnhancementProcessor(
 
         val features = accumulator.finish()
         progress.emit(EnhancementStage.RECOMMENDING, RECOMMENDING_PERCENT)
-        val dspPreset = PresetFactory.build(preset, features)
-        val pipeline = pipelineFactory().apply { configure(dspPreset) }
+        val profile = PresetFactory.build(preset, features, noiseSuppressorFactory)
+        val pipeline = pipelineFactory().apply { configure(profile.dsp) }
 
         var writer: PcmWavSink? = null
         var noiseSuppressor: NoiseSuppressorSession? = null
@@ -86,12 +86,7 @@ internal class AndroidStreamingEnhancementProcessor(
                     outputSampleRate = chunk.sampleRate
                     outputChannels = chunk.channels
                     writer = writerFactory(destination, outputSampleRate, outputChannels)
-                    if (preset == PresetOption.AI) {
-                        noiseSuppressor = noiseSuppressorFactory.create(
-                            outputSampleRate,
-                            outputChannels
-                        )
-                    }
+                    noiseSuppressor = profile.noiseSuppressorFactory?.create(outputSampleRate, outputChannels)
                 } else {
                     require(
                         chunk.sampleRate == outputSampleRate && chunk.channels == outputChannels

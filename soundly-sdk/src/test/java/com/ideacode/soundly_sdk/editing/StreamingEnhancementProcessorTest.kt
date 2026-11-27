@@ -9,13 +9,21 @@ import com.ideacode.soundly_sdk.core.audio.denoise.NoiseSuppressorSession
 import com.ideacode.soundly_sdk.core.audio.denoise.NoiseSuppressorSessionFactory
 import com.ideacode.soundly_sdk.internal.SoundlyDispatchers
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class StreamingEnhancementProcessorTest {
+    @get:Rule
+    val temporaryFolder = TemporaryFolder()
+
     @Test
     fun thirtyMinuteVirtualStreamUsesBoundedChunksAndMonotonicProgress() =
         verifyVirtualDuration(minutes = 30)
@@ -25,26 +33,63 @@ class StreamingEnhancementProcessorTest {
         verifyVirtualDuration(minutes = 120)
 
     @Test
-    fun nonAiPresetDoesNotCreateNoiseSuppressor() = runBlocking {
+    fun speechFocusWritesCompletePcmWavWithoutOpeningRnnoise() =
+        verifyWienerWav(PresetOption.SPEECH_FOCUS)
+
+    @Test
+    fun naturalBalanceWritesCompletePcmWavWithoutOpeningRnnoise() =
+        verifyWienerWav(PresetOption.NATURAL_SMOOTH)
+
+    private fun verifyWienerWav(preset: PresetOption) = runBlocking {
+        val sampleRate = SAMPLE_RATE.toInt()
+        val frames = 5_123
+        val random = Random(27)
+        val input = FloatArray(frames * CHANNELS) { 0.12f * (random.nextFloat() - 0.5f) }
+        val decoder = object : PcmStreamDecoder {
+            override suspend fun decode(source: File, onChunk: (PcmChunk) -> Unit): PcmStreamResult {
+                for (startFrame in 0 until frames step 379) {
+                    val endFrame = minOf(frames, startFrame + 379)
+                    onChunk(PcmChunk(
+                        samples = input.copyOfRange(startFrame * CHANNELS, endFrame * CHANNELS),
+                        sampleRate = sampleRate,
+                        channels = CHANNELS,
+                        progress = endFrame.toFloat() / frames
+                    ))
+                }
+                return PcmStreamResult(sampleRate, CHANNELS, frames.toLong(), frames * 1000L / sampleRate)
+            }
+        }
         val processor = AndroidStreamingEnhancementProcessor(
-            decoderFactory = { VirtualDurationDecoder(minutes = 1) },
-            writerFactory = { _, _, _ -> CountingSink() },
+            decoderFactory = { decoder },
             noiseSuppressorFactory = NoiseSuppressorSessionFactory { _, _ ->
-                error("Noise suppressor must only be created for the AI preset")
+                error("$preset must not create an RNNoise session")
             },
             dispatchers = SoundlyDispatchers(Dispatchers.Unconfined, Dispatchers.Unconfined)
         )
+        val destination = temporaryFolder.newFile("${preset.name}.wav")
+        val result = processor.process(File("virtual-speech.wav"), destination, preset)
 
-        processor.process(
-            source = File("virtual-default.wav"),
-            destination = File("unused-output.wav"),
-            preset = PresetOption.DEFAULT
-        )
-        Unit
+        val wav = ByteBuffer.wrap(destination.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
+        val dataBytes = input.size * Short.SIZE_BYTES
+        assertEquals("RIFF", String(wav.array(), 0, 4, Charsets.US_ASCII))
+        assertEquals("data", String(wav.array(), 36, 4, Charsets.US_ASCII))
+        assertEquals(sampleRate, wav.getInt(24))
+        assertEquals(CHANNELS, wav.getShort(22).toInt())
+        assertEquals(dataBytes, wav.getInt(40))
+        assertEquals(44 + dataBytes, wav.capacity())
+        assertEquals(frames.toLong(), result.pcmFrames)
+        assertEquals(frames * 1000L / sampleRate, result.durationMs)
+        assertTrue(wav.getShort(wav.capacity() - Short.SIZE_BYTES).toInt() != 0)
     }
 
     @Test
-    fun aiPresetClosesItsJobLocalNoiseSuppressor() = runBlocking {
+    fun aiPresetClosesItsJobLocalNoiseSuppressor() = verifyRnnoiseSession(PresetOption.AI)
+
+    @Test
+    fun noiseReductionPresetClosesItsJobLocalNoiseSuppressor() =
+        verifyRnnoiseSession(PresetOption.DEFAULT)
+
+    private fun verifyRnnoiseSession(preset: PresetOption) = runBlocking {
         var session: TrackingNoiseSuppressor? = null
         val processor = AndroidStreamingEnhancementProcessor(
             decoderFactory = { VirtualDurationDecoder(minutes = 1) },
@@ -56,12 +101,13 @@ class StreamingEnhancementProcessorTest {
         )
 
         processor.process(
-            source = File("virtual-ai.wav"),
+            source = File("virtual-${preset.name}.wav"),
             destination = File("unused-output.wav"),
-            preset = PresetOption.AI
+            preset = preset
         )
 
         assertEquals(1, session?.processCalls)
+        assertEquals(1, session?.flushCalls)
         assertTrue(session?.closed == true)
     }
 
@@ -158,6 +204,7 @@ class StreamingEnhancementProcessorTest {
 
     private class TrackingNoiseSuppressor : NoiseSuppressorSession {
         var processCalls = 0
+        var flushCalls = 0
         var closed = false
 
         override fun process(input: FloatArray): FloatArray {
@@ -165,7 +212,10 @@ class StreamingEnhancementProcessorTest {
             return input
         }
 
-        override fun flush(): FloatArray = FloatArray(0)
+        override fun flush(): FloatArray {
+            flushCalls++
+            return FloatArray(0)
+        }
 
         override fun close() {
             closed = true

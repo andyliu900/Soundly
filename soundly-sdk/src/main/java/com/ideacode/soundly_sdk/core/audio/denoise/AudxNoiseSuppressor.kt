@@ -9,8 +9,8 @@ internal fun interface NoiseSuppressorSessionFactory {
 }
 
 /**
- * Accepts arbitrary, interleaved Float PCM chunks while preserving RNNoise state across chunks.
- * Implementations may buffer input and must return the remaining samples from [flush].
+ * Accepts interleaved Float PCM in arbitrary chunks containing complete sample frames.
+ * Implementations may buffer input and return the remaining samples from [flush] at end of stream.
  */
 internal interface NoiseSuppressorSession : AutoCloseable {
     fun process(input: FloatArray): FloatArray

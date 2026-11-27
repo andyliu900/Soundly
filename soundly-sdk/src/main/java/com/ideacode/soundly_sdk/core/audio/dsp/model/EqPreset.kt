@@ -1,22 +1,25 @@
 package com.ideacode.soundly_sdk.core.audio.dsp.model
 
+/** Legacy gain multipliers or a cascade of parametric peaking bands. */
 internal data class EqPreset(
-
-    /**
-     * 低频增益（<200Hz）
-     * 通常 < 1，避免混浊
-     */
     val lowGain: Float? = null,
-
-    /**
-     * 中频增益（200~4k）
-     * 人声清晰度核心
-     */
     val midGain: Float? = null,
+    val highGain: Float? = null,
+    val peakingBands: List<PeakingEqBand> = emptyList()
+) {
+    init {
+        require(peakingBands.isEmpty() || (lowGain == null && midGain == null && highGain == null))
+    }
+}
 
-    /**
-     * 高频增益（>4k）
-     * 只允许极轻微提升
-     */
-    val highGain: Float? = null
-)
+internal data class PeakingEqBand(
+    val frequencyHz: Double,
+    val gainDb: Double,
+    val q: Double
+) {
+    init {
+        require(frequencyHz.isFinite() && frequencyHz > 0.0)
+        require(gainDb.isFinite())
+        require(q.isFinite() && q > 0.0)
+    }
+}

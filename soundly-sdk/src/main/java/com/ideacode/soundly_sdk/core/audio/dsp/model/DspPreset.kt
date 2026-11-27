@@ -76,24 +76,6 @@ internal data class DspPreset(
         )
 
         /**
-         * 清晰优先
-         */
-        fun speechFocus(): DspPreset = DspPreset(
-            noiseReductionPreset = NoiseReductionPreset(
-                strength = 0.30f
-            ),
-            eqPreset = EqPreset(
-                lowGain = 0.94f,
-                midGain = 1.20f,
-                highGain = 1.00f
-            ),
-            compressorPreset = CompressorPreset(
-                threshold = 0.72f
-            ),
-            limiterPreset = LimiterPreset()
-        )
-
-        /**
          * 自然顺滑
          */
         fun naturalSmooth(): DspPreset = DspPreset(
