@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h7_saved_title">Saved</string>
+    <string name="h7_source_original">Original recording</string>
+    <string name="h7_source_input">Source version</string>
+    <string name="h7_source_enhanced">Enhanced version</string>
+    <string name="h7_source_saved">The library version is saved</string>
+    <string name="h7_original_kept">The original recording is kept</string>
+    <string name="h7_settings">Export settings</string>
+    <string name="h7_labeled_value">%1$s: %2$s</string>
+    <string name="h7_filename">File name</string>
+    <string name="h7_filename_hint">Enter a file name</string>
+    <string name="h7_filename_help">This name applies to this export. The selected format sets the extension.</string>
+    <string name="h7_filename_error">Use a shorter name without paths, special characters, leading or trailing periods, or a file extension.</string>
+    <string name="h7_format">File format</string>
+    <string name="h7_format_unsupported">This audio format cannot be exported.</string>
+    <string name="h7_preference_fallback">A supported format was selected because the default is unavailable for this version.</string>
+    <string name="h7_destination">Save to</string>
+    <string name="h7_download_folder">Downloads/Soundly</string>
+    <string name="h7_keep_library">The library version is kept</string>
+    <string name="h7_keep_library_detail">Saving or sharing preserves the source audio</string>
+    <string name="h7_save">Save to device</string>
+    <string name="h7_share">Share selected version</string>
+    <string name="h7_share_detail">Shares the selected library version (%1$s). Its file name and format may differ.</string>
+    <string name="h7_sharing">Preparing to share…</string>
+    <string name="h7_preparing">Preparing export…</string>
+    <string name="h7_encoding">Converting audio: %1$d%%</string>
+    <string name="h7_writing">Saving: %1$d%%</string>
+    <string name="h7_interrupted">The previous save was interrupted. Check Downloads/Soundly for the file before trying again.</string>
+    <string name="h7_result_missing">Could not verify the saved file. Check Downloads before saving again.</string>
+    <string name="h7_permission_error">Allow storage access to save to Downloads. You can also grant access in system settings.</string>
+    <string name="h7_open_downloads">Open Downloads</string>
+    <string name="h7_permission_settings">Open system settings</string>
+    <string name="h7_file_saved">Saved to device</string>
+    <string name="h7_saved_description">Audio saved to Downloads/Soundly</string>
+    <string name="h7_duration">Duration</string>
+    <string name="h7_size">File size</string>
+    <string name="h7_open_file">View saved file · Downloads/Soundly</string>
+    <string name="h7_back_library">Back to library</string>
+    <string name="h7_share_failed">Could not open the share menu. Check available apps and try again.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_originals">原始音訊</string>
+    <string name="storage_originals_desc">錄製及匯入的原始檔案</string>
+    <string name="storage_variants">衍生版本</string>
+    <string name="storage_variants_desc">增強和修剪產生的版本</string>
+    <string name="storage_cache">快取</string>
+    <string name="storage_cache_desc">可安全重建的臨時資料</string>
+    <string name="storage_other">復原與其他資料</string>
+    <string name="storage_other_desc">復原檔案及其他輔助資料</string>
+    <string name="storage_available">裝置可用空間</string>
+    <string name="storage_cache_management">快取管理</string>
+    <string name="storage_data_management">本地資料管理</string>
+    <string name="storage_delete_description">清除 Soundly 本地專案與音訊設定</string>
+    <string name="storage_chart_description">本地用量：原始音訊 %1$s，衍生版本 %2$s，快取 %3$s，復原與其他資料 %4$s。</string>
+    <string name="pro_feature_enhance">增強體驗</string>
+    <string name="pro_feature_enhance_desc">探索更豐富的聲音調整方式</string>
+    <string name="pro_feature_speed">處理效率</string>
+    <string name="pro_feature_speed_desc">探索更方便的音訊處理流程</string>
+    <string name="pro_feature_output">輸出體驗</string>
+    <string name="pro_feature_output_desc">探索更靈活的檔案輸出選擇</string>
+    <string name="pro_planned">規劃中</string>
+    <string name="pro_unavailable_title">目前暫未開放購買</string>
+    <string name="pro_unavailable_desc">現有功能可繼續使用，無需升級</string>
+    <string name="pro_footer">功能上線後，可在此檢視詳情</string>
+</resources>

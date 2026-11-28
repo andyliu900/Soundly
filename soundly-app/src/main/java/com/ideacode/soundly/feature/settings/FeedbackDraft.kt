@@ -1,7 +1,7 @@
 package com.ideacode.soundly.feature.settings
 
-/** Only the explicit opt-in adds the supplied, non-audio diagnostic fields. */
+/** Only an explicit opt-in adds diagnostics to the draft. */
 internal object FeedbackDraft {
-    fun body(message: String, includeDiagnostics: Boolean, version: String, androidVersion: String, device: String): String =
-        if (includeDiagnostics) "$message\n\n--- Diagnostics ---\nVersion: $version\nAndroid: $androidVersion\nDevice: $device" else message
+    fun body(message: String, includeDiagnostics: Boolean, diagnostics: () -> String): String =
+        if (includeDiagnostics) "$message\n\n${diagnostics()}" else message
 }

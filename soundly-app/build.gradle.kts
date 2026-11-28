@@ -38,6 +38,13 @@ android {
         jvmTarget = "11"
     }
 
+    bundle {
+        language {
+            // The in-app picker must work offline, including on Android 12 and earlier.
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         viewBinding = true
         buildConfig = true

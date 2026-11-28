@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gallery_title">Soundly UI gallery</string>
+    <string name="gallery_subtitle">Debug only. Preview themes, the audio player, and UI states.</string>
+    <string name="gallery_player">Player and waveform sample</string>
+    <string name="gallery_input">Recording name</string>
+    <string name="gallery_show_loading">Show loading state</string>
+    <string name="gallery_show_error">Show error state</string>
+    <string name="gallery_toggle_theme">Switch light / dark</string>
+    <string name="gallery_loading">Loading audio…</string>
+    <string name="gallery_error">Could not load audio. Try again.</string>
+    <string name="gallery_show_dialog">Show confirmation dialog</string>
+    <string name="gallery_show_sheet">Show bottom sheet</string>
+    <string name="gallery_dialog_message">This is a sample confirmation dialog for the debug build.</string>
+    <string name="gallery_sheet_title">Choose a recording scene</string>
+    <string name="gallery_sheet_body">A sample of the shared bottom sheet style used for scene selection.</string>
+    <string name="gallery_close">Close</string>
+    <string name="fixture_documents_title">Soundly I6 test files</string>
+    <string name="fixture_project_title">Weekly product meeting</string>
+    <string name="fixture_marker_budget">Product budget</string>
+    <string name="fixture_marker_feedback">User feedback</string>
+</resources>

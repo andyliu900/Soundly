@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_originals">Original audio</string>
+    <string name="storage_originals_desc">Original recorded and imported files</string>
+    <string name="storage_variants">Derived versions</string>
+    <string name="storage_variants_desc">Versions created by enhancement and trimming</string>
+    <string name="storage_cache">Cache</string>
+    <string name="storage_cache_desc">Temporary data that can be safely rebuilt</string>
+    <string name="storage_other">Recovery and other data</string>
+    <string name="storage_other_desc">Recovery files and other supporting data</string>
+    <string name="storage_available">Available device storage</string>
+    <string name="storage_cache_management">Cache management</string>
+    <string name="storage_data_management">Local data management</string>
+    <string name="storage_delete_description">Delete Soundly’s local projects and reset audio settings</string>
+    <string name="storage_chart_description">Local storage: original audio %1$s, derived versions %2$s, cache %3$s, recovery and other data %4$s.</string>
+    <string name="pro_feature_enhance">Enhancement</string>
+    <string name="pro_feature_enhance_desc">Explore more ways to adjust your sound</string>
+    <string name="pro_feature_speed">Processing</string>
+    <string name="pro_feature_speed_desc">Explore a simpler audio workflow</string>
+    <string name="pro_feature_output">Export</string>
+    <string name="pro_feature_output_desc">Explore more flexible export options</string>
+    <string name="pro_planned">Planned</string>
+    <string name="pro_unavailable_title">Purchases are unavailable</string>
+    <string name="pro_unavailable_desc">You can keep using existing features without upgrading</string>
+    <string name="pro_footer">Check here for details when features launch</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">App language</string>
+    <string name="language_system">Follow system</string>
+    <string name="ok">OK</string>
+    <string name="date_and_time">%1$s, %2$s</string>
+    <string name="recording_default_title">Recording %1$s</string>
+    <string name="export_suffix_enhanced">_enhanced</string>
+    <string name="export_suffix_trimmed">_trimmed</string>
+    <string name="feedback_diagnostics_body">--- Diagnostics ---\nApp version: %1$s\nAndroid version: %2$s\nDevice: %3$s</string>
+    <plurals name="version_count">
+        <item quantity="one">%1$d version</item>
+        <item quantity="other">%1$d versions</item>
+    </plurals>
+    <plurals name="marker_count">
+        <item quantity="one">%1$d marker</item>
+        <item quantity="other">%1$d markers</item>
+    </plurals>
+    <plurals name="h4_marker_count">
+        <item quantity="one">%1$d marker added</item>
+        <item quantity="other">%1$d markers added</item>
+    </plurals>
+    <plurals name="library_enhanced_versions">
+        <item quantity="one">Enhanced · %1$d version</item>
+        <item quantity="other">Enhanced · %1$d versions</item>
+    </plurals>
+</resources>

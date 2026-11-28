@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mic_intro_title">Allow microphone access</string>
+    <string name="mic_intro_description">Soundly needs microphone access to record when you tap Start.</string>
+    <string name="mic_local_info">Recordings are saved on your device by default</string>
+    <string name="mic_continue">Continue</string>
+    <string name="mic_denied_title">Microphone access is off</string>
+    <string name="mic_retry_description">Allow microphone access to start recording. You can try again.</string>
+    <string name="mic_settings_description">To record, allow Soundly to use the microphone in system settings.</string>
+    <string name="mic_settings_info">In app permissions, find Microphone and allow access</string>
+    <string name="mic_open_settings">Open settings</string>
+    <string name="mic_retry">Try again</string>
+    <string name="mic_import">Import existing audio</string>
+    <string name="mic_cancel">Not now</string>
+    <string name="mic_import_hint">You can still import existing audio</string>
+    <string name="prepare_title_h3">Prepare to record</string>
+    <string name="prepare_heading">Ready to record</string>
+    <string name="prepare_subtitle">Check your settings, then tap below to start recording</string>
+    <string name="prepare_not_started">Not started</string>
+    <string name="prepare_record_settings">Recording settings</string>
+    <string name="prepare_scene">Recording scene</string>
+    <string name="prepare_source">Recording source</string>
+    <string name="prepare_microphone">Phone microphone</string>
+    <string name="prepare_quality">Recording quality</string>
+    <string name="quality_high">High quality</string>
+    <string name="quality_standard">Standard quality</string>
+    <string name="prepare_local">The recording will be saved on this device</string>
+    <string name="prepare_summary">%1$s · Phone microphone · %2$s</string>
+    <string name="prepare_starting">Starting…</string>
+    <string name="prepare_back">Back</string>
+    <string name="prepare_load_failed">Could not load recording settings. Try again.</string>
+    <string name="prepare_notification_message">Allow notifications to see recording status in the background. You can record either way.</string>
+    <string name="prepare_notification_allow">Allow notifications</string>
+    <string name="prepare_notification_skip">Not now</string>
+    <string name="prepare_source_row">Source · Phone microphone</string>
+    <string name="prepare_scene_row">Scene · %1$s ⌄</string>
+    <string name="prepare_quality_row">Quality · %1$s ⌄</string>
+    <string name="prepare_recovery_required"> The last recording was interrupted during startup. Reopen Soundly to recover it.</string>
+    <string name="prepare_option_value">%1$s  ⌄</string>
+</resources>

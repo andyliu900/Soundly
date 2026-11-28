@@ -9,4 +9,5 @@
     <string name="soundly_recording_finalizing">Saving recording…</string>
     <string name="soundly_recording_paused">Recording paused</string>
     <string name="soundly_recording_interrupted">Recording interrupted</string>
+    <string name="soundly_imported_audio_title">Imported audio</string>
 </resources>

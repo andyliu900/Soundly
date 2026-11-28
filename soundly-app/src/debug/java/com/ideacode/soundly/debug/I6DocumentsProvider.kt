@@ -1,6 +1,8 @@
 package com.ideacode.soundly.debug
 
 import android.database.Cursor
+import androidx.core.content.ContextCompat
+import com.ideacode.soundly.R
 import android.database.MatrixCursor
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -26,7 +28,7 @@ class I6DocumentsProvider : DocumentsProvider() {
     }
     override fun queryRoots(projection: Array<out String>?): Cursor = MatrixCursor(projection ?: ROOT_COLUMNS).apply {
         newRow().add(Root.COLUMN_ROOT_ID, ROOT).add(Root.COLUMN_DOCUMENT_ID, ROOT)
-            .add(Root.COLUMN_TITLE, "Soundly I6 测试")
+            .add(Root.COLUMN_TITLE, ContextCompat.getString(requireNotNull(context), R.string.fixture_documents_title))
             .add(Root.COLUMN_FLAGS, Root.FLAG_LOCAL_ONLY)
             .add(Root.COLUMN_MIME_TYPES, "audio/*")
             .add(Root.COLUMN_ICON, android.R.drawable.ic_menu_gallery)
@@ -54,7 +56,7 @@ class I6DocumentsProvider : DocumentsProvider() {
     private fun addDocument(cursor: MatrixCursor, id: String) {
         require(id == ROOT || id == AUDIO)
         cursor.newRow().add(Document.COLUMN_DOCUMENT_ID, id)
-            .add(Document.COLUMN_DISPLAY_NAME, if (id == ROOT) "Soundly I6 测试" else "i6-picker-audio.wav")
+            .add(Document.COLUMN_DISPLAY_NAME, if (id == ROOT) ContextCompat.getString(requireNotNull(context), R.string.fixture_documents_title) else "i6-picker-audio.wav")
             .add(Document.COLUMN_MIME_TYPE, getDocumentType(id))
             .add(Document.COLUMN_FLAGS, 0)
             .add(Document.COLUMN_SIZE, null) // Cloud providers may not know the size in advance.

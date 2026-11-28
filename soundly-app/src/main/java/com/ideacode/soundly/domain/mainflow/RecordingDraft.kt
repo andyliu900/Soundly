@@ -14,9 +14,13 @@ data class RecordingDraft(
     val qualityOverride: RecordingQuality? = null,
     val title: String? = null
 ) {
-    fun toConfig(defaults: SoundlySettings, timestampMs: Long): RecordingConfig {
+    fun toConfig(
+        defaults: SoundlySettings,
+        timestampMs: Long,
+        defaultTitle: (SoundlySettings, Long) -> String = SoundlySettings::createRecordingTitle
+    ): RecordingConfig {
         val resolvedTitle = title?.trim()?.takeIf(String::isNotEmpty)
-            ?: defaults.createRecordingTitle(timestampMs)
+            ?: defaultTitle(defaults, timestampMs)
         return defaults.toRecordingConfig(resolvedTitle).copy(
             scene = sceneOverride ?: homeScene ?: defaults.defaultScene,
             quality = qualityOverride ?: defaults.recordingQuality

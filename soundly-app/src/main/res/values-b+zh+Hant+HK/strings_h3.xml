@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mic_intro_title">開啓咪高峰權限</string>
+    <string name="mic_intro_description">Soundly 需要使用咪高峰\n錄製你自行開始的音頻</string>
+    <string name="mic_local_info">錄音預設儲存在本機</string>
+    <string name="mic_continue">繼續</string>
+    <string name="mic_denied_title">咪高峰權限未開啓</string>
+    <string name="mic_retry_description">請允許使用咪高峰以開始錄音。你可以再試一次。</string>
+    <string name="mic_settings_description">開啓權限後，才能開始錄音\n你可以在系統設定中允許 Soundly 使用咪高峰</string>
+    <string name="mic_settings_info">前往應用程式權限設定，找到咪高峰並允許存取</string>
+    <string name="mic_open_settings">前往設定</string>
+    <string name="mic_retry">再次允許存取</string>
+    <string name="mic_import">導入現有音頻</string>
+    <string name="mic_cancel">暫不錄音</string>
+    <string name="mic_import_hint">暫不允許存取，也可以導入現有音頻</string>
+    <string name="prepare_title_h3">準備錄音</string>
+    <string name="prepare_heading">準備開始</string>
+    <string name="prepare_subtitle">確認設定後，點按下方按鈕開始錄音</string>
+    <string name="prepare_not_started">尚未開始</string>
+    <string name="prepare_record_settings">錄音設定</string>
+    <string name="prepare_scene">錄音場景</string>
+    <string name="prepare_source">錄音來源</string>
+    <string name="prepare_microphone">手機咪高峰</string>
+    <string name="prepare_quality">錄音品質</string>
+    <string name="quality_high">高品質</string>
+    <string name="quality_standard">標準品質</string>
+    <string name="prepare_local">錄音將儲存在本機</string>
+    <string name="prepare_summary">%1$s · 手機咪高峰 · %2$s</string>
+    <string name="prepare_starting">正在開始…</string>
+    <string name="prepare_back">返回</string>
+    <string name="prepare_load_failed">無法讀取錄音設定，請重試</string>
+    <string name="prepare_notification_message">允許通知可在後台查看錄音狀態。即使不允許通知，也可以錄音。</string>
+    <string name="prepare_notification_allow">允許通知</string>
+    <string name="prepare_notification_skip">暫不</string>
+    <string name="prepare_source_row">錄音來源　　　手機咪高峰</string>
+    <string name="prepare_scene_row">錄音場景　　　%1$s　⌄</string>
+    <string name="prepare_quality_row">錄音品質　　　%1$s　⌄</string>
+    <string name="prepare_recovery_required">上次錄音啓動時發生中斷，請重新開啟應用程式以恢復已有錄音。</string>
+    <string name="prepare_option_value">%1$s  ⌄</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">应用语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="ok">确定</string>
+    <string name="date_and_time">%1$s %2$s</string>
+    <string name="recording_default_title">录音 %1$s</string>
+    <string name="export_suffix_enhanced">_增强</string>
+    <string name="export_suffix_trimmed">_裁剪</string>
+    <string name="feedback_diagnostics_body">--- 诊断信息 ---\n应用版本：%1$s\nAndroid 版本：%2$s\n设备：%3$s</string>
+    <plurals name="version_count">
+        <item quantity="other">%1$d 个版本</item>
+    </plurals>
+    <plurals name="marker_count">
+        <item quantity="other">%1$d 个标记</item>
+    </plurals>
+    <plurals name="h4_marker_count">
+        <item quantity="other">已添加 %1$d 个标记</item>
+    </plurals>
+    <plurals name="library_enhanced_versions">
+        <item quantity="other">已增强 · %1$d 个版本</item>
+    </plurals>
+</resources>

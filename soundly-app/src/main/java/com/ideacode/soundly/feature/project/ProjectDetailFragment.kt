@@ -15,7 +15,6 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
-import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.os.bundleOf
@@ -86,7 +85,7 @@ class ProjectDetailFragment : Fragment(R.layout.fragment_project_detail), Rename
         b.projectTrim.setOnClickListener {
             val v = renameModel.uiState.value.variant ?: return@setOnClickListener
             if (TrimCapabilities.supports(v.format)) navigateWithSource(R.id.trimFragment)
-            else MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.imported_trim_unsupported).setPositiveButton(android.R.string.ok, null).show()
+            else MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.imported_trim_unsupported).setPositiveButton(R.string.ok, null).show()
         }
         b.projectEnhance.setOnClickListener { navigateWithSource(R.id.enhancementSetupFragment, true) }
         b.projectExport.setOnClickListener { navigateWithSource(R.id.exportFragment) }
@@ -105,9 +104,13 @@ class ProjectDetailFragment : Fragment(R.layout.fragment_project_detail), Rename
                 val variant = s.variant ?: return@collect
                 entry?.savedStateHandle?.set("current_variant_id", variant.id)
                 b.projectTitle.text = project.title
-                val date = DateUtils.formatDateTime(requireContext(), project.createdAt, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
+                val date = DisplayFormat.dateTime(requireContext(), project.createdAt)
                 b.projectMetadata.text = project.scene?.let { getString(R.string.detail_date_separator, getString(SceneLabels.name(it)), date) } ?: date
-                b.projectSummary.text = getString(R.string.s2_summary, DisplayFormat.durationMillis(project.original.durationMs), project.variants.size + 1, project.markers.size)
+                val versionCount = project.variants.size + 1
+                val markerCount = project.markers.size
+                b.projectSummary.text = getString(R.string.s2_summary, DisplayFormat.durationMillis(project.original.durationMs),
+                    resources.getQuantityString(R.plurals.version_count, versionCount, versionCount),
+                    resources.getQuantityString(R.plurals.marker_count, markerCount, markerCount))
                 b.projectCurrentVersion.text = versionName(project, variant)
                 val versions = AudioVersionLabels.versions(project)
                 if (renderedProject != project || renderedVersions != versions) {
@@ -148,7 +151,7 @@ class ProjectDetailFragment : Fragment(R.layout.fragment_project_detail), Rename
                     }
                     ProjectDeletionState.FAILED -> {
                         deletionModel.acknowledgeFailure(); renameModel.setActive(true)
-                        MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(android.R.string.ok, null).show()
+                        MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(R.string.ok, null).show()
                     }
                     ProjectDeletionState.IDLE -> Unit
                 }
@@ -160,7 +163,7 @@ class ProjectDetailFragment : Fragment(R.layout.fragment_project_detail), Rename
                 if (findNavController().currentDestination?.id != R.id.projectDetailFragment) return@collect
                 when (val value = effect.value) {
                     PreviewEffect.Renamed -> (childFragmentManager.findFragmentByTag("rename") as? RenameProjectDialog)?.dismissAllowingStateLoss()
-                    is PreviewEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(value.error)).setPositiveButton(android.R.string.ok, null).show()
+                    is PreviewEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(value.error)).setPositiveButton(R.string.ok, null).show()
                     is PreviewEffect.EnhancementStarted -> Unit
                 }
                 renameModel.acknowledgeEffect(effect.id)
@@ -182,9 +185,9 @@ class ProjectDetailFragment : Fragment(R.layout.fragment_project_detail), Rename
         val enhanced = variant.variantType == VariantType.ENHANCED
         val title = versionName(project, variant)
         val detail = when (variant.variantType) {
-            VariantType.ENHANCED -> getString(R.string.detail_enhanced_metadata, variant.format.name)
-            VariantType.TRIMMED -> getString(R.string.detail_trimmed_metadata, variant.format.name)
-            VariantType.ORIGINAL -> getString(R.string.detail_variant_metadata, variant.format.name, if (variant.fileSizeBytes > 0) Formatter.formatShortFileSize(context, variant.fileSizeBytes) else getString(R.string.detail_unknown_size))
+            VariantType.ENHANCED -> getString(R.string.detail_enhanced_metadata, DisplayFormat.audioFormat(context, variant.format))
+            VariantType.TRIMMED -> getString(R.string.detail_trimmed_metadata, DisplayFormat.audioFormat(context, variant.format))
+            VariantType.ORIGINAL -> getString(R.string.detail_variant_metadata, DisplayFormat.audioFormat(context, variant.format), if (variant.fileSizeBytes > 0) Formatter.formatShortFileSize(context, variant.fileSizeBytes) else getString(R.string.detail_unknown_size))
         }
         val label = SpannableString("$title\n$detail").apply {
             setSpan(StyleSpan(Typeface.BOLD), 0, title.length, 0)
@@ -255,8 +258,12 @@ class DeleteProjectDialog : DialogFragment() {
         val host = requireParentFragment() as ProjectDetailFragment
         val binding = DialogDeleteProjectBinding.inflate(layoutInflater)
         host.renameModel.uiState.value.project?.let { project ->
+            val versionCount = project.variants.size + 1
+            val markerCount = project.markers.size
             binding.deleteProjectSummary.text = getString(R.string.s2_delete_summary, project.title,
-                DisplayFormat.durationMillis(project.original.durationMs), project.variants.size + 1, project.markers.size)
+                DisplayFormat.durationMillis(project.original.durationMs),
+                resources.getQuantityString(R.plurals.version_count, versionCount, versionCount),
+                resources.getQuantityString(R.plurals.marker_count, markerCount, markerCount))
         }
         binding.deleteKeep.setOnClickListener { dismiss() }
         binding.deleteConfirm.setOnClickListener { host.deleteProject(); dismiss() }

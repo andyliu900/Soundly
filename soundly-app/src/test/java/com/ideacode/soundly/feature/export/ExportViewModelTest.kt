@@ -29,7 +29,13 @@ class ExportViewModelTest {
     private val project = AudioProject("project", "录音", AudioSourceType.RECORDED, RecordingScene.MEETING, original, listOf(enhanced), createdAt = 0, updatedAt = 0)
     private fun handle() = SavedStateHandle(mapOf("projectId" to "project", "variantId" to "selected"))
     private fun model(saved: SavedStateHandle, editing: Editing, verifier: ExportedFileVerifier = ExportedFileVerifier { true }, projectValue: AudioProject? = project, journal: ExportJournal = NoExportJournal) =
-        ExportViewModel(saved, Projects(projectValue), Settings(), editing, verifier, journal)
+        ExportViewModel(saved, Projects(projectValue), Settings(), editing, verifier, journal) { type ->
+            when (type) {
+                VariantType.ENHANCED -> "_增强"
+                VariantType.TRIMMED -> "_裁剪"
+                VariantType.ORIGINAL -> ""
+            }
+        }
 
     @Test fun `export uses selected source validates input reports progress and prevents duplicates`() = runTest(dispatcher) {
         val saved = handle(); val editing = Editing(); editing.gate = CompletableDeferred()

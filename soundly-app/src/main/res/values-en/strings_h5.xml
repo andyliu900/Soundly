@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h5_saved">Recording saved</string>
+    <string name="h5_saved_description">Find it anytime in your library</string>
+    <string name="h5_missing">This recording or version could not be found. Return to the library and try again.</string>
+    <string name="h5_waveform_unavailable">Waveform unavailable. You can still try playing the recording.</string>
+    <string name="h5_markers">Recording markers</string>
+    <string name="h5_no_markers">No recording markers yet</string>
+    <string name="h5_marker_number">Marker %1$d</string>
+    <string name="h5_recommended">Recommended: Auto enhance</string>
+    <string name="h5_recommended_description">Automatically adjusts tone and dynamics and attempts to reduce background noise</string>
+    <string name="h5_local">Enhancement runs on this device and keeps the original recording</string>
+    <string name="h5_enhance_now">Enhance recording</string>
+    <string name="h5_adjust">Enhancement options</string>
+    <string name="h5_skip">Skip enhancement</string>
+    <string name="h5_more">More options</string>
+    <string name="h5_rename_description">Give this recording a name you will recognize</string>
+    <string name="h5_name_empty">Enter a name</string>
+    <string name="h5_name_long">Use no more than 50 characters</string>
+    <string name="h5_rename_failed">Could not save. Try again.</string>
+    <string name="h5_version_saved">Current version saved</string>
+    <string name="h5_info">%1$s · %2$s · %3$s</string>
+    <string name="h5_date_scene">%1$s · %2$s</string>
+</resources>

@@ -15,6 +15,7 @@ import com.ideacode.soundly.domain.mainflow.ExportFormatOptions
 import com.ideacode.soundly_sdk.api.model.domain.AudioFormat
 import com.ideacode.soundly_sdk.api.model.domain.AudioProject
 import com.ideacode.soundly_sdk.api.model.domain.AudioVariant
+import com.ideacode.soundly_sdk.api.model.domain.VariantType
 import com.ideacode.soundly_sdk.api.model.export.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -65,7 +66,8 @@ class ExportViewModel(
     private val settings: SettingsStorageGateway,
     private val editing: EditingGateway,
     private val verifier: ExportedFileVerifier,
-    private val journal: ExportJournal = NoExportJournal
+    private val journal: ExportJournal = NoExportJournal,
+    private val nameSuffix: (VariantType) -> String
 ) : ViewModel() {
     private val projectId = saved.get<String>("projectId").orEmpty()
     private val variantId = saved.get<String>("variantId").orEmpty()
@@ -107,7 +109,7 @@ class ExportViewModel(
                         initialized = true
                         val priorFormat = saved.get<String>("export_format")?.let { value -> AudioFormat.entries.firstOrNull { it.name == value } }
                         val selected = priorFormat?.takeIf { it in available } ?: ExportFormatOptions.initialFormat(variant.format, preferred)
-                        val name = saved.get<String>("export_name") ?: initialName(project.title, variant)
+                        val name = saved.get<String>("export_name") ?: initialName(project.title, nameSuffix(variant.variantType))
                         saved["export_name"] = name
                         if (selected != null) saved["export_format"] = selected.name
                         mutableState.update { it.copy(loading = false, project = project, variant = variant, missing = false,
@@ -235,15 +237,10 @@ class ExportViewModel(
                 !name.startsWith('.') && !unsafe.containsMatchIn(name) && !name.endsWith('.') &&
                 AudioFormat.entries.filter { it != AudioFormat.UNKNOWN }.none { name.endsWith(".${it.name}", true) }
         }
-        private fun initialName(title: String, variant: AudioVariant): String {
+        private fun initialName(title: String, suffix: String): String {
             var safe = title.replace(unsafe, "_").trim('.', ' ').take(90).ifBlank { "Soundly" }
             AudioFormat.entries.filter { it != AudioFormat.UNKNOWN }.firstOrNull { safe.endsWith(".${it.name}", true) }?.let {
                 safe = safe.dropLast(it.name.length + 1).trimEnd('.', ' ').ifBlank { "Soundly" }
-            }
-            val suffix = when (variant.variantType) {
-                com.ideacode.soundly_sdk.api.model.domain.VariantType.ENHANCED -> "_增强"
-                com.ideacode.soundly_sdk.api.model.domain.VariantType.TRIMMED -> "_裁剪"
-                com.ideacode.soundly_sdk.api.model.domain.VariantType.ORIGINAL -> ""
             }
             val limit = 180 - suffix.toByteArray(Charsets.UTF_8).size
             val output = StringBuilder()

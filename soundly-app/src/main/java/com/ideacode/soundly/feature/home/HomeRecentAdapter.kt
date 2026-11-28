@@ -1,6 +1,5 @@
 package com.ideacode.soundly.feature.home
 
-import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -12,7 +11,6 @@ import com.ideacode.soundly.databinding.ItemHomeRecentBinding
 import com.ideacode.soundly_sdk.api.model.domain.AudioProject
 import com.ideacode.soundly_sdk.api.model.domain.AudioSourceType
 import com.ideacode.soundly_sdk.api.model.domain.VariantType
-import java.util.Date
 
 internal class HomeRecentAdapter(private val onClick: (String) -> Unit) :
     ListAdapter<AudioProject, HomeRecentAdapter.Holder>(DIFF) {
@@ -30,11 +28,11 @@ internal class HomeRecentAdapter(private val onClick: (String) -> Unit) :
                 project.sourceType == AudioSourceType.IMPORTED -> R.string.recent_imported
                 else -> R.string.recent_original
             }
-            val date = Date(project.createdAt)
-            val timestamp = DateFormat.getDateFormat(context).format(date) + " " + DateFormat.getTimeFormat(context).format(date)
+            val timestamp = DisplayFormat.dateTime(context, project.createdAt)
+            val versionCount = project.variants.size + 1
             recentTitle.text = project.title
-            recentMetadata.text = listOf(context.getString(label), timestamp,
-                context.getString(R.string.recent_variants, project.variants.size + 1)).joinToString(" · ")
+            recentMetadata.text = context.getString(R.string.recent_metadata, context.getString(label), timestamp,
+                context.resources.getQuantityString(R.plurals.version_count, versionCount, versionCount))
             recentDuration.text = DisplayFormat.durationMillis(project.original.durationMs)
             root.setOnClickListener { onClick(project.id) }
         }

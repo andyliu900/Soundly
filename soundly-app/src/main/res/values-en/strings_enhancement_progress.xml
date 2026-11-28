@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enhancement_progress_caption">Enhancement progress</string>
+    <string name="enhancement_progress_subtitle">Processing audio. Please wait.</string>
+    <string name="enhancement_progress_mode_label">Enhancement</string>
+    <string name="enhancement_progress_processing">Processing</string>
+    <string name="enhancement_progress_local">Audio is processed on this device. The source audio is kept.</string>
+    <string name="enhancement_progress_cancel_note">The source audio will be kept if you cancel</string>
+    <string name="enhancement_progress_accessibility">Enhancement progress: %1$d%%, %2$s</string>
+    <string name="enhancement_progress_stage_wait">%1$s. Please wait.</string>
+</resources>

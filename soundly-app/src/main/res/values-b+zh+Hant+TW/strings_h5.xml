@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h5_saved">錄音已儲存</string>
+    <string name="h5_saved_description">可以隨時在錄音庫中找到</string>
+    <string name="h5_missing">無法找到此錄音或所選版本，請返回錄音庫重試。</string>
+    <string name="h5_waveform_unavailable">波形暫不可用，仍可嘗試播放錄音</string>
+    <string name="h5_markers">錄音標記</string>
+    <string name="h5_no_markers">暫無錄音標記</string>
+    <string name="h5_marker_number">標記 %1$d</string>
+    <string name="h5_recommended">推薦：自動增強</string>
+    <string name="h5_recommended_description">自動調整音色和動態，，並嘗試降低背景噪音</string>
+    <string name="h5_local">增強將在裝置本地完成，不會覆蓋原始錄音</string>
+    <string name="h5_enhance_now">一鍵增強錄音</string>
+    <string name="h5_adjust">調整增強方式</string>
+    <string name="h5_skip">暫不增強</string>
+    <string name="h5_more">更多選項</string>
+    <string name="h5_rename_description">為這段錄音取一個容易識別的名稱</string>
+    <string name="h5_name_empty">請輸入名稱</string>
+    <string name="h5_name_long">名稱不能超過 50 個字元</string>
+    <string name="h5_rename_failed">儲存失敗，請重試</string>
+    <string name="h5_version_saved">目前版本已儲存</string>
+    <string name="h5_info">%1$s · %2$s · %3$s</string>
+    <string name="h5_date_scene">%1$s · %2$s</string>
+</resources>

@@ -36,7 +36,7 @@ class EnhancementResultPreviewActivity : AppCompatActivity() {
         applyEnhancementAppearance(root, toolbar, true)
         val original = AudioVariant("", PresetOption.RAW, true, 44100, 1, 1_726_000, id = "original", format = AudioFormat.M4A)
         val enhanced = original.copy(id = "enhanced", presetOption = PresetOption.AI, isOriginal = false, format = AudioFormat.WAV)
-        val project = AudioProject("preview", "产品周会", AudioSourceType.RECORDED, RecordingScene.MEETING, original, variants = listOf(enhanced), createdAt = 0, updatedAt = 0)
+        val project = AudioProject("preview", getString(R.string.fixture_project_title), AudioSourceType.RECORDED, RecordingScene.MEETING, original, variants = listOf(enhanced), createdAt = 0, updatedAt = 0)
         val samples = listOf(.05f,.12f,.22f,.12f,.24f,.44f,.18f,.2f,.25f,.4f,.6f,.25f,.2f,.4f,.15f,.22f,.6f,.4f,.25f,.2f,.12f,.5f,.18f,.15f,.3f,.1f,.05f)
         var state = ResultState(loading = false, project = project, source = original, enhanced = enhanced,
             selectedId = if (intent.getBooleanExtra("original", false)) original.id else enhanced.id,

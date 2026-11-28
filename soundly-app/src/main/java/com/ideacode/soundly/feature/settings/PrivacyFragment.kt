@@ -36,7 +36,7 @@ class PrivacyFragment : Fragment(R.layout.fragment_privacy) {
                 is AppResult.Success -> Snackbar.make(view, R.string.settings_saved, Snackbar.LENGTH_SHORT).show()
                 is AppResult.Failure -> MaterialAlertDialogBuilder(requireContext())
                     .setMessage(if (result.error.code == "invalid_state") R.string.s1_storage_operation_busy else R.string.error_operation_failed)
-                    .setPositiveButton(android.R.string.ok, null)
+                    .setPositiveButton(R.string.ok, null)
                     .show()
             }
         }

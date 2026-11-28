@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s4_settings_subtitle">讓 Soundly 更適合你的使用習慣</string>
+    <string name="s4_audio_settings">音訊設定</string>
+    <string name="s4_data_privacy">資料與隱私</string>
+    <string name="s4_support">支援</string>
+    <string name="s4_recording_desc">設定預設錄音場景與品質</string>
+    <string name="s4_output_desc">設定匯出偏好與檔案命名</string>
+    <string name="s4_storage_desc">查看音訊用量並管理快取</string>
+    <string name="s4_privacy_desc">瞭解本地處理與資料管理</string>
+    <string name="s4_help_desc">檢視常見問題或提供意見</string>
+    <string name="s4_pro_desc">瞭解更多功能</string>
+    <string name="s4_theme_desc">依系統設定、淺色或深色</string>
+    <string name="s4_recording_subtitle">設定新錄音的預設選項</string>
+    <string name="s4_output_subtitle">設定輸出偏好與自動命名方式</string>
+    <string name="s4_quality_standard">標準品質</string>
+    <string name="s4_quality_high">高品質</string>
+    <string name="s4_naming_date">日期與時間</string>
+    <string name="s4_naming_timestamp">時間戳編號</string>
+    <string name="s4_recording_notice">僅對新錄音生效，已有錄音不受影響</string>
+    <string name="s4_output_notice">實際可用格式取決於所選音訊版本，匯出時仍可調整</string>
+    <string name="s4_background_desc">關閉後，應用程式進入背景時會暫停錄音</string>
+    <string name="s4_local_title">音訊預設在本機儲存與處理</string>
+    <string name="s4_local_desc">錄製、匯入與增強在裝置上進行；僅在主動匯出或分享時交給你選擇的位置或應用程式。</string>
+    <string name="s4_privacy_diagnostics">意見回饋診斷資訊由你決定是否附帶，不包含錄音內容或本地檔案路徑。</string>
+    <string name="s4_exported_files">已匯出到裝置的獨立檔案需另行管理。</string>
+    <string name="s4_storage_entry">檢視空間用量與清除快取</string>
+    <string name="s4_storage_total">Soundly 本地用量</string>
+    <string name="s4_storage_breakdown">儲存空間明細</string>
+    <string name="s4_storage_scope">統計僅包含 Soundly 本地資料；已匯出的獨立檔案不在此範圍內。</string>
+    <string name="s4_storage_operation_done">操作已完成</string>
+    <string name="s4_storage_loading">正在計算儲存空間…</string>
+    <string name="s4_storage_usage">原始音訊：%1$s\n衍生版本：%2$s\n快取：%3$s\n裝置可用空間：%4$s\n復原與其他資料：%5$s</string>
+    <string name="s4_help_intro">先看看常見問題，也歡迎告訴我們你的建議</string>
+    <string name="s4_faq_title">常見問題</string>
+    <string name="s4_faq_local_q">錄音和增強需要上傳音訊嗎？</string>
+    <string name="s4_faq_local_a">錄音和增強預設在本機完成。只有主動匯出或分享時，才會將音訊交給你選擇的位置或應用程式。</string>
+    <string name="s4_faq_fail_q">增強沒有完成怎麼辦？</string>
+    <string name="s4_faq_fail_a">請檢查裝置空間並重試；如果應用程式中斷，請先在錄音庫檢查是否已產生版本。</string>
+    <string name="s4_faq_export_q">匯出的音訊儲存在哪裡？</string>
+    <string name="s4_faq_export_a">檔案儲存在匯出時選擇的位置。分享給其他應用程式後的副本由該應用程式管理。</string>
+    <string name="s4_feedback_title">問題回報</string>
+    <string name="s4_feedback_hint">請描述遇到的問題和操作步驟</string>
+    <string name="s4_diagnostics_switch">附帶診斷資訊</string>
+    <string name="s4_diagnostics_detail">包含應用程式版本、系統版本和裝置型號，不包含錄音內容或本地檔案路徑。</string>
+    <string name="s4_feedback_email">透過電子郵件提供意見</string>
+    <string name="s4_feedback_note">將開啟郵件應用程式，由你確認後傳送</string>
+    <string name="s4_feedback_no_recipient">尚未設定意見回饋信箱。請在郵件草稿中填寫收件人。</string>
+    <string name="s4_feedback_no_app">未找到可用的郵件應用程式。</string>
+    <string name="s4_pro_tag">PRO · 敬請期待</string>
+    <string name="s4_pro_headline">探索更多聲音可能</string>
+    <string name="s4_pro_subtitle">Soundly Pro 正在準備中\n更多體驗，將在這裡與你見面</string>
+    <string name="s4_pro_explore">我們正在探索</string>
+    <string name="s4_pro_features">增強體驗
+探索更豐富的聲音調整方式
+
+處理效率
+探索更方便的音訊處理流程
+
+輸出體驗
+探索更靈活的檔案輸出選擇</string>
+    <string name="s4_pro_note">以上為規劃方向，具體功能以正式釋出為準。</string>
+    <string name="s4_pro_unavailable">目前暫未開放購買
+現有功能可繼續使用，無需升級</string>
+    <string name="s4_pro_back">返回設定</string>
+    <string name="s4_faq_expanded">%1$s，已展開</string>
+    <string name="s4_faq_collapsed">%1$s，已收起</string>
+    <string name="s4_name_date_desc">根據建立日期和時間產生名稱</string>
+    <string name="s4_name_timestamp_desc">根據建立時間產生數字名稱</string>
+    <string name="s4_scene_podcast_desc">適合Podcast與訪談</string>
+    <string name="s4_scene_outdoor_desc">適合戶外聲音記錄</string>
+</resources>

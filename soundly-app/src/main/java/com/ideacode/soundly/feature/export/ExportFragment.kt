@@ -34,6 +34,7 @@ import com.ideacode.soundly.databinding.FragmentExportBinding
 import com.ideacode.soundly.feature.home.SceneLabels
 import com.ideacode.soundly_sdk.api.model.domain.AudioFormat
 import com.ideacode.soundly_sdk.api.model.domain.AudioSourceType
+import com.ideacode.soundly_sdk.api.model.domain.VariantType
 import com.ideacode.soundly_sdk.api.model.export.ExportStage
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -42,10 +43,20 @@ class ExportFragment : Fragment(R.layout.fragment_export) {
     private val container get() = (requireActivity().application as SoundlyApplication).appContainer
     private val model: ExportViewModel by viewModels {
         object : AbstractSavedStateViewModelFactory(this, arguments) {
-            @Suppress("UNCHECKED_CAST") override fun <T : ViewModel> create(key: String, modelClass: Class<T>, handle: SavedStateHandle): T =
-                ExportViewModel(handle, container.projectGateway, container.settingsStorageGateway, container.editingGateway,
-                    AndroidExportedFileVerifier(requireContext()),
-                    AndroidExportJournal(requireContext(), handle.get<String>("projectId").orEmpty(), handle.get<String>("variantId").orEmpty())) as T
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(key: String, modelClass: Class<T>, handle: SavedStateHandle): T {
+                val appContext = requireContext().applicationContext
+                val journal = AndroidExportJournal(appContext, handle.get<String>("projectId").orEmpty(),
+                    handle.get<String>("variantId").orEmpty())
+                return ExportViewModel(handle, container.projectGateway, container.settingsStorageGateway,
+                    container.editingGateway, AndroidExportedFileVerifier(appContext), journal) { type ->
+                    when (type) {
+                        VariantType.ENHANCED -> ContextCompat.getString(appContext, R.string.export_suffix_enhanced)
+                        VariantType.TRIMMED -> ContextCompat.getString(appContext, R.string.export_suffix_trimmed)
+                        VariantType.ORIGINAL -> ""
+                    }
+                } as T
+            }
         }
     }
     private val legacyPermissions = arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
@@ -209,7 +220,7 @@ class ExportFragment : Fragment(R.layout.fragment_export) {
             getString(R.string.i5_export_error_uncertain, message, getString(R.string.h7_interrupted)) else message
         b.exportOpenDownloads.isVisible = s.interrupted || s.savedFileMissing
         b.exportPermissionSettings.isVisible = s.error?.code == "permission_denied" && Build.VERSION.SDK_INT <= 28
-        val detail = variant?.let { getString(R.string.h7_share_detail, it.format.name) }.orEmpty()
+        val detail = variant?.let { getString(R.string.h7_share_detail, DisplayFormat.audioFormat(requireContext(), it.format)) }.orEmpty()
         b.exportShareDetail.text = detail
         val result = s.result ?: return
         val successBinding = b.exportSuccessContent
@@ -218,7 +229,7 @@ class ExportFragment : Fragment(R.layout.fragment_export) {
         successBinding.successDuration.isVisible = variant != null
         successBinding.successDuration.text = variant?.let { getString(R.string.h7_labeled_value, getString(R.string.h7_duration), DisplayFormat.durationMillis(it.durationMs)) }.orEmpty()
         successBinding.successFormat.text = getString(R.string.h7_labeled_value, getString(R.string.h7_format), result.format.name)
-        successBinding.successSize.text = getString(R.string.h7_labeled_value, getString(R.string.h7_size), DisplayFormat.byteSize(result.fileSizeBytes))
+        successBinding.successSize.text = getString(R.string.h7_labeled_value, getString(R.string.h7_size), DisplayFormat.byteSize(requireContext(), result.fileSizeBytes))
         successBinding.successShareDetail.text = detail
         successBinding.successShare.setText(if (s.sharing) R.string.h7_sharing else R.string.h7_share)
         successBinding.successShare.isEnabled = !s.busy && variant != null && !s.missing

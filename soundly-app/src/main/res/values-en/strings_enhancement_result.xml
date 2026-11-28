@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enhancement_result_complete">Enhancement complete</string>
+    <string name="enhancement_result_original">Original</string>
+    <string name="enhancement_result_enhanced">Enhanced</string>
+    <string name="enhancement_result_original_kept">The original recording is kept</string>
+    <string name="enhancement_result_mode">Mode</string>
+    <string name="enhancement_result_original_file">Original recording · %1$s</string>
+    <string name="enhancement_result_input_file">Source recording · %1$s</string>
+    <string name="enhancement_result_enhanced_file">Enhanced recording · %1$s</string>
+    <string name="enhancement_result_auto_volume">Adjusts overall volume and dynamics</string>
+    <string name="enhancement_result_auto_voice">Improves speech clarity</string>
+    <string name="enhancement_result_auto_noise">Attempts to reduce steady background noise</string>
+</resources>

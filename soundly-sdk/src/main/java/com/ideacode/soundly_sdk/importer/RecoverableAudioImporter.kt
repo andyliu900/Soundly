@@ -32,7 +32,8 @@ internal class RecoverableAudioImporter(
     private val resolver: ContentResolver,
     private val metadata: AudioMetadataReader,
     private val dao: AudioProjectDao,
-    private val files: AudioFileStore
+    private val files: AudioFileStore,
+    private val fallbackTitle: () -> String = { "Imported audio" }
 ) : AudioImporter {
 
     override suspend fun importAudio(request: AudioImportRequest) = legacy.importAudio(request)
@@ -73,7 +74,7 @@ internal class RecoverableAudioImporter(
                     currentCoroutineContext().ensureActive()
                     check(dao.updateImportPhase(operationId, "READY") == 1)
                     val now = System.currentTimeMillis()
-                    val title = (request.title ?: info.displayName).removeSuffixByFormat().trim().take(120).ifBlank { "Imported audio" }
+                    val title = (request.title ?: info.displayName).removeSuffixByFormat().trim().take(120).ifBlank(fallbackTitle)
                     val original = AudioVariant(destination.absolutePath, PresetOption.RAW, true, info.sampleRate, info.channels,
                         info.durationMs, id = operation.variantId, projectId = operation.projectId, format = info.format,
                         mimeType = info.mimeType, fileSizeBytes = destination.length(), createdAt = now)

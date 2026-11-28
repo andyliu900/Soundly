@@ -1,6 +1,5 @@
 package com.ideacode.soundly.feature.preview
 
-import android.text.format.DateFormat
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
@@ -15,7 +14,6 @@ import com.ideacode.soundly.databinding.ItemPreviewMarkerBinding
 import com.ideacode.soundly.feature.home.SceneLabels
 import com.ideacode.soundly_sdk.api.model.domain.AudioMarker
 import com.ideacode.soundly_sdk.api.model.playback.PlaybackState
-import java.util.Date
 
 /** Renders actual project state without owning playback or navigation. */
 class AudioPreviewRenderer(private val b: FragmentAudioPreviewBinding, private val onMarkerClick: (Long) -> Unit) {
@@ -39,14 +37,14 @@ class AudioPreviewRenderer(private val b: FragmentAudioPreviewBinding, private v
         val context = b.root.context
         b.previewSaved.setText(if (variant.isOriginal) R.string.preview_original_saved else R.string.h5_version_saved)
         b.previewName.text = project.title
-        val time = DateFormat.getTimeFormat(context).format(Date(project.createdAt))
+        val time = DisplayFormat.time(context, project.createdAt)
         b.previewDate.text = if (DateUtils.isToday(project.createdAt)) context.getString(R.string.preview_today_time, time)
-            else DateFormat.getMediumDateFormat(context).format(Date(project.createdAt)) + " " + time
+            else DisplayFormat.dateTime(context, project.createdAt)
         b.previewScene.isVisible = project.scene != null
         project.scene?.let { b.previewScene.setText(SceneLabels.name(it)) }
-        b.previewFormat.text = variant.format.name
+        b.previewFormat.text = DisplayFormat.audioFormat(context, variant.format)
         b.previewDuration.text = DisplayFormat.durationMillis(variant.durationMs)
-        b.previewSize.text = DisplayFormat.byteSize(variant.fileSizeBytes)
+        b.previewSize.text = DisplayFormat.byteSize(context, variant.fileSizeBytes)
         if (displayedWaveform != s.waveform) {
             b.previewWaveform.setSamples(s.waveform)
             displayedWaveform = s.waveform

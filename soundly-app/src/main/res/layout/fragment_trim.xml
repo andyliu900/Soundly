@@ -22,7 +22,7 @@
                 </FrameLayout>
                 <TextView android:id="@+id/trim_wave_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="40dp" android:gravity="center_vertical" android:textColor="@color/preview_secondary" android:visibility="gone" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="@color/preview_secondary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/prepare_timer" android:textColor="@color/preview_secondary" />
                     <TextView android:id="@+id/trim_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/preview_secondary" />
                 </LinearLayout>
             </LinearLayout>

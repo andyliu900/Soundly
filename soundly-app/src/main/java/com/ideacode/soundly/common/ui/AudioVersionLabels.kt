@@ -30,6 +30,6 @@ object AudioVersionLabels {
         }
         val source = variant.sourceVariantId?.let { id -> versions.firstOrNull { it.id == id } }
         val title = source?.let { context.getString(R.string.i5_version_from, name(variant), name(it)) } ?: name(variant)
-        return context.getString(R.string.i5_version_details, title, variant.format.name, DisplayFormat.durationMillis(variant.durationMs))
+        return context.getString(R.string.i5_version_details, title, DisplayFormat.audioFormat(context, variant.format), DisplayFormat.durationMillis(variant.durationMs))
     }
 }

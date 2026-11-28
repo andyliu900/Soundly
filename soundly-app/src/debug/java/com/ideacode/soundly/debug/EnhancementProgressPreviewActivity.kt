@@ -51,7 +51,7 @@ class EnhancementProgressPreviewActivity : AppCompatActivity() {
             loading = false, projectId = task.projectId, sourceId = task.sourceVariantId
         ), animate = false)
         val variant = AudioVariant("", PresetOption.RAW, true, 44100, 1, 1_726_000, id = task.sourceVariantId)
-        val project = AudioProject(task.projectId, "产品周会", AudioSourceType.RECORDED, RecordingScene.MEETING, variant, createdAt = 0, updatedAt = 0)
+        val project = AudioProject(task.projectId, getString(R.string.fixture_project_title), AudioSourceType.RECORDED, RecordingScene.MEETING, variant, createdAt = 0, updatedAt = 0)
         EnhancementProgressRenderer.renderSource(b, project, variant)
     }
 }

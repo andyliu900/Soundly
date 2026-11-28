@@ -41,7 +41,10 @@ class HelpFeedbackFragment : Fragment(R.layout.fragment_help_feedback) {
         super.onSaveInstanceState(outState)
     }
     private fun launchEmail(feedback: String, includeDiagnostics: Boolean) {
-        val body = FeedbackDraft.body(feedback, includeDiagnostics, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, "${Build.MANUFACTURER} ${Build.MODEL}")
+        val body = FeedbackDraft.body(feedback, includeDiagnostics) {
+            getString(R.string.feedback_diagnostics_body, BuildConfig.VERSION_NAME,
+                Build.VERSION.RELEASE, "${Build.MANUFACTURER} ${Build.MODEL}")
+        }
         val recipient = getString(R.string.s4_feedback_recipient).trim()
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.fromParts("mailto", recipient, null)
@@ -52,7 +55,7 @@ class HelpFeedbackFragment : Fragment(R.layout.fragment_help_feedback) {
             if (recipient.isEmpty()) Toast.makeText(requireContext(), R.string.s4_feedback_no_recipient, Toast.LENGTH_LONG).show()
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.s4_feedback_no_app).setPositiveButton(android.R.string.ok, null).show()
+            MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.s4_feedback_no_app).setPositiveButton(R.string.ok, null).show()
         }
     }
 }

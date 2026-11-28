@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_listening">Now playing</string>
+    <string name="s2_enhance">Create enhanced version</string>
+    <string name="s2_summary">%1$s · %2$s · %3$s</string>
+    <string name="s2_filter_all">All</string>
+    <string name="s2_filter_enhanced">Enhanced</string>
+    <string name="s2_filter_recorded">Recorded</string>
+    <string name="s2_filter_imported">Imported</string>
+    <string name="s2_no_results">No matching audio found</string>
+    <string name="s2_library_play">Play original audio</string>
+    <string name="s2_library_pause">Pause preview</string>
+    <string name="s2_delete_description">The project’s recordings, versions, and markers will be permanently deleted.</string>
+    <string name="s2_export_kept">Files exported to your device are kept</string>
+    <string name="s2_keep_project">Keep project</string>
+    <string name="s2_delete_summary">%1$s\n%2$s · %3$s · %4$s</string>
+    <string name="s5_cancel_details">%1$s · Progress %2$d%%</string>
+</resources>

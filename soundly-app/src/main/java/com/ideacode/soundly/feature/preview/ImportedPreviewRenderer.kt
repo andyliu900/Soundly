@@ -1,6 +1,5 @@
 package com.ideacode.soundly.feature.preview
 
-import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -10,7 +9,6 @@ import com.ideacode.soundly.common.ui.audio.AudioPlayerUiState
 import com.ideacode.soundly.databinding.LayoutImportedPreviewBinding
 import com.ideacode.soundly_sdk.api.model.playback.PlaybackState
 import com.ideacode.soundly_sdk.api.model.domain.VariantType
-import java.util.Date
 
 internal class ImportedPreviewRenderer(private val binding: LayoutImportedPreviewBinding) {
     private var samples: List<Float>? = null
@@ -25,14 +23,14 @@ internal class ImportedPreviewRenderer(private val binding: LayoutImportedPrevie
         val variant = state.variant ?: return
         val context = binding.root.context
         binding.importedName.text = project.title
-        val time = DateFormat.getTimeFormat(context).format(Date(project.createdAt))
+        val time = DisplayFormat.time(context, project.createdAt)
         binding.importedDate.text = if (DateUtils.isToday(project.createdAt)) context.getString(R.string.preview_today_time, time)
-            else DateFormat.getMediumDateFormat(context).format(Date(project.createdAt)) + " " + time
+            else DisplayFormat.dateTime(context, project.createdAt)
         binding.importedSource.text = project.sourceDisplayName?.takeIf { it.isNotBlank() }
             ?.let { context.getString(R.string.imported_source_name, it) } ?: context.getString(R.string.imported_source_unknown)
-        binding.importedFormat.text = variant.format.name
+        binding.importedFormat.text = DisplayFormat.audioFormat(context, variant.format)
         binding.importedDuration.text = DisplayFormat.durationMillis(variant.durationMs)
-        binding.importedSize.text = DisplayFormat.byteSize(variant.fileSizeBytes)
+        binding.importedSize.text = DisplayFormat.byteSize(context, variant.fileSizeBytes)
         binding.importedVersionTitle.setText(when (variant.variantType) {
             VariantType.ORIGINAL -> R.string.imported_original_title
             VariantType.TRIMMED -> R.string.imported_trimmed_title

@@ -57,7 +57,7 @@ class EnhancementSetupFragment : Fragment(R.layout.fragment_h6_enhancement_setup
                         findNavController().navigate(R.id.enhancementProgressFragment, bundleOf("taskId" to effect.taskId, "projectId" to requireArguments().getString("projectId").orEmpty(), "sourceVariantId" to requireArguments().getString("variantId").orEmpty(), "sourceDestination" to requireArguments().getString("sourceDestination").orEmpty()))
                         model.navigationHandled()
                     }
-                    is EnhancementStartEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(android.R.string.ok, null).show()
+                    is EnhancementStartEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(R.string.ok, null).show()
                 }
                 model.acknowledgeEffect(entry.id)
             }
@@ -66,7 +66,7 @@ class EnhancementSetupFragment : Fragment(R.layout.fragment_h6_enhancement_setup
             source.effects.collect { entries ->
                 val entry = entries.firstOrNull() ?: return@collect
                 if (findNavController().currentDestination?.id != R.id.enhancementSetupFragment) return@collect
-                (entry.value as? PreviewEffect.Error)?.let { MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(it.error)).setPositiveButton(android.R.string.ok, null).show() }
+                (entry.value as? PreviewEffect.Error)?.let { MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(it.error)).setPositiveButton(R.string.ok, null).show() }
                 source.acknowledgeEffect(entry.id)
             }
         } }

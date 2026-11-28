@@ -9,6 +9,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
@@ -19,6 +20,7 @@ import com.ideacode.soundly_sdk.api.capability.RecordingManager
 import com.ideacode.soundly_sdk.api.model.recording.RecordingState
 import com.ideacode.soundly_sdk.internal.SoundlyDispatchers
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -34,9 +36,8 @@ import java.util.Locale
  */
 internal class RecordingForegroundService : Service() {
 
-    private val scope = CoroutineScope(
-        SupervisorJob() + SoundlyDispatchers.Default.computation
-    )
+    // Serialize notification updates with the service's configuration callbacks.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var stateJob: Job? = null
     private var foregroundStarted = false
 
@@ -63,6 +64,19 @@ internal class RecordingForegroundService : Service() {
             ACTION_STOP -> if (sessionId != null) commandScope.launch { recorder.stopAndSaveSession(sessionId) }
         }
         return START_NOT_STICKY
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        createNotificationChannel()
+        if (foregroundStarted) {
+            val state = runCatching { Soundly.sdk().recorder.state.value }.getOrNull()
+            when (state) {
+                is RecordingState.Recording, is RecordingState.Paused,
+                is RecordingState.Interrupted, is RecordingState.Finalizing -> notify(buildNotification(state))
+                else -> Unit
+            }
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -116,6 +130,7 @@ internal class RecordingForegroundService : Service() {
     }
 
     private fun buildNotification(state: RecordingState): Notification {
+        val resources = ContextCompat.getContextForLanguage(this).resources
         val paused = state is RecordingState.Paused || state is RecordingState.Interrupted
         val durationMs = when (state) {
             is RecordingState.Recording -> state.durationMs
@@ -146,12 +161,12 @@ internal class RecordingForegroundService : Service() {
         }
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle(getString(when (state) {
+            .setContentTitle(resources.getString(when (state) {
                 is RecordingState.Paused -> R.string.soundly_recording_paused
                 is RecordingState.Interrupted -> R.string.soundly_recording_interrupted
                 else -> R.string.soundly_recording_notification_title
             }))
-            .setContentText(if (state is RecordingState.Finalizing) getString(R.string.soundly_recording_finalizing) else formatDuration(durationMs))
+            .setContentText(if (state is RecordingState.Finalizing) resources.getString(R.string.soundly_recording_finalizing) else formatDuration(durationMs))
             .setOnlyAlertOnce(true)
             .setOngoing(true)
             .setSilent(true)
@@ -160,12 +175,12 @@ internal class RecordingForegroundService : Service() {
             .setContentIntent(contentIntent)
         if (sessionId != null) builder.addAction(
                 toggleIcon,
-                getString(toggleLabel),
+                resources.getString(toggleLabel),
                 serviceAction(toggleAction, if (paused) 2 else 1, sessionId)
             )
             .addAction(
                 android.R.drawable.ic_menu_close_clear_cancel,
-                getString(R.string.soundly_recording_stop),
+                resources.getString(R.string.soundly_recording_stop),
                 serviceAction(ACTION_STOP, 3, sessionId)
             )
         return builder.build()
@@ -183,12 +198,13 @@ internal class RecordingForegroundService : Service() {
 
     private fun createNotificationChannel() {
         val manager = getSystemService(NotificationManager::class.java)
+        val resources = ContextCompat.getContextForLanguage(this).resources
         val channel = NotificationChannel(
             CHANNEL_ID,
-            getString(R.string.soundly_recording_channel_name),
+            resources.getString(R.string.soundly_recording_channel_name),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = getString(R.string.soundly_recording_channel_description)
+            description = resources.getString(R.string.soundly_recording_channel_description)
             setSound(null, null)
             enableVibration(false)
         }

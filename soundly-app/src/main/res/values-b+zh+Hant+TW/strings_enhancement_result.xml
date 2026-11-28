@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enhancement_result_complete">增強完成</string>
+    <string name="enhancement_result_original">原始</string>
+    <string name="enhancement_result_enhanced">增強</string>
+    <string name="enhancement_result_original_kept">原始錄音仍然保留</string>
+    <string name="enhancement_result_mode">模式</string>
+    <string name="enhancement_result_original_file">原始錄音 · %1$s</string>
+    <string name="enhancement_result_input_file">來源錄音 · %1$s</string>
+    <string name="enhancement_result_enhanced_file">增強錄音 · %1$s</string>
+    <string name="enhancement_result_auto_volume">調整整體音量與動態</string>
+    <string name="enhancement_result_auto_voice">最佳化人聲清晰度</string>
+    <string name="enhancement_result_auto_noise">嘗試降低持續背景噪音</string>
+</resources>

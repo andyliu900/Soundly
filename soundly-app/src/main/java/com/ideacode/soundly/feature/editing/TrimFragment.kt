@@ -107,7 +107,7 @@ class TrimFragment : Fragment(R.layout.fragment_trim) {
         val variant = s.variant ?: return
         b.trimProject.text = project.title
         val type = when (variant.variantType) { VariantType.ORIGINAL -> R.string.i3_original; VariantType.TRIMMED -> R.string.i3_trimmed; VariantType.ENHANCED -> R.string.i3_enhanced }
-        b.trimSource.text = getString(R.string.i3_source, getString(type), variant.format.name, DisplayFormat.durationMillis(variant.durationMs))
+        b.trimSource.text = getString(R.string.i3_source, getString(type), DisplayFormat.audioFormat(requireContext(), variant.format), DisplayFormat.durationMillis(variant.durationMs))
         b.trimTotal.text = DisplayFormat.durationMillis(variant.durationMs)
         b.trimStart.text = getString(R.string.i3_start_value, TrimTime.format(s.startMs))
         b.trimEnd.text = getString(R.string.i3_end_value, TrimTime.format(s.endMs))
@@ -152,7 +152,7 @@ class TrimFragment : Fragment(R.layout.fragment_trim) {
         }
         layout.addView(input)
         val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(if (start) R.string.trim_start else R.string.trim_end)
-            .setView(layout).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok, null).create()
+            .setView(layout).setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.ok, null).create()
         dialog.setOnShowListener {
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val value = TrimTime.parse(input.text?.toString().orEmpty())
@@ -172,7 +172,7 @@ class TrimFragment : Fragment(R.layout.fragment_trim) {
                 if (!nav.popBackStack(R.id.libraryFragment, false)) nav.navigate(R.id.libraryFragment, null, navOptions { popUpTo(R.id.homeFragment) { inclusive = false } })
             }.setNegativeButton(R.string.i3_continue_editing) { _, _ ->
                 MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.i3_continue_warning)
-                    .setNegativeButton(android.R.string.cancel) { _, _ -> uncertainDialog = null; showUncertain() }
+                    .setNegativeButton(R.string.cancel) { _, _ -> uncertainDialog = null; showUncertain() }
                     .setPositiveButton(R.string.i3_continue_confirm) { _, _ -> model.acknowledgeUncertain() }.show()
             }.show()
     }

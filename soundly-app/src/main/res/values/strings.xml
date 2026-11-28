@@ -67,8 +67,8 @@
     <string name="scene_selected">已选择</string>
     <string name="recent_enhanced">已增强</string>
     <string name="recent_original">原始录音</string>
+    <string name="recent_metadata">%1$s · %2$s · %3$s</string>
     <string name="recent_imported">已导入</string>
-    <string name="recent_variants">%1$d 个版本</string>
     <string name="nav_record">录音</string>
     <string name="nav_library">录音库</string>
     <string name="nav_settings">设置</string>
@@ -180,7 +180,7 @@
     <string name="storage_delete_all">删除全部本地数据</string>
     <string name="storage_clear_cache_message">仅删除可安全重建的缓存，不会删除录音项目。</string>
     <string name="storage_delete_all_title">删除全部本地数据？</string>
-    <string name="storage_delete_all_message">这会永久删除应用内的录音、版本和恢复数据，并重置音频设置，无法撤销。已导出的独立文件和外观设置不受影响。</string>
+    <string name="storage_delete_all_message">这会永久删除应用内的录音、版本和恢复数据，并重置音频设置，无法撤销。已导出的独立文件、外观和语言设置不受影响。</string>
     <string name="privacy_title">隐私与数据</string>
     <string name="privacy_body">Soundly 默认仅在此设备保存录音和项目数据。只有当你主动导出或使用系统分享时，文件才会离开应用。</string>
     <string name="privacy_delete_action">删除全部本地数据</string>

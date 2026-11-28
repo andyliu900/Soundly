@@ -35,7 +35,7 @@ class OutputSettingsFragment : Fragment(R.layout.fragment_output_settings) {
             viewLifecycleOwner.lifecycleScope.launch {
                 when (gateway.updateSettings(updated)) {
                     is AppResult.Success -> { android.widget.Toast.makeText(requireContext(), R.string.settings_saved, android.widget.Toast.LENGTH_SHORT).show(); if (findNavController().currentDestination?.id == R.id.outputSettingsFragment) findNavController().navigateUp() }
-                    is AppResult.Failure -> { saving = false; b.outputSettingsSave.isEnabled = true; MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(android.R.string.ok, null).show() }
+                    is AppResult.Failure -> { saving = false; b.outputSettingsSave.isEnabled = true; MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(R.string.ok, null).show() }
                 }
             }
         }

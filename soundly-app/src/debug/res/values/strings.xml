@@ -14,4 +14,8 @@
     <string name="gallery_sheet_title">选择录音场景</string>
     <string name="gallery_sheet_body">场景选择弹层的公共样式示例。</string>
     <string name="gallery_close">关闭</string>
+    <string name="fixture_documents_title">Soundly I6 测试</string>
+    <string name="fixture_project_title">产品周会</string>
+    <string name="fixture_marker_budget">产品预算</string>
+    <string name="fixture_marker_feedback">用户反馈</string>
 </resources>

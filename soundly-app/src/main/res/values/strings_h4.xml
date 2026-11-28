@@ -8,7 +8,6 @@
     <string name="h4_paused_status">Ⅱ  录音已暂停</string>
     <string name="h4_interrupted_status">Ⅱ  录音已自动暂停</string>
     <string name="h4_bytes">已录制 %1$s</string>
-    <string name="h4_marker_count">已添加 %1$d 个标记</string>
     <string name="h4_marker_latest">标记 %1$d · %2$s</string>
     <string name="h4_marker">标记</string>
     <string name="h4_pause">暂停</string>

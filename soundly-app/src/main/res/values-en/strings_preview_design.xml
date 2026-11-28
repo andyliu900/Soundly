@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview_complete">Recording complete</string>
+    <string name="preview_original_saved">Original recording saved</string>
+    <string name="preview_recommend_title">Recommended: Auto enhance</string>
+    <string name="preview_recommend_detail">Balances speech clarity, background noise, and overall volume</string>
+    <string name="preview_timeline_marker">%1$s · %2$s</string>
+    <string name="preview_today_time">Today, %1$s</string>
+</resources>

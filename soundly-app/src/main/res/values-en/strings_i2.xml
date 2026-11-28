@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="imported_preview_title">Imported audio preview</string>
+    <string name="imported_saved_title">Audio imported</string>
+    <string name="imported_saved_detail">Find it anytime in your library</string>
+    <string name="imported_badge">Imported</string>
+    <string name="imported_source_name">Source file: %1$s</string>
+    <string name="imported_source_unknown">Source file name unavailable</string>
+    <string name="imported_original_title">Original audio · Not enhanced</string>
+    <string name="imported_original_detail">The imported file is kept as the original version</string>
+    <string name="imported_other_title">Selected version</string>
+    <string name="imported_trimmed_title">Trimmed version</string>
+    <string name="imported_enhanced_title">Enhanced version</string>
+    <string name="imported_other_detail">Changes apply to this version. The original audio is kept.</string>
+    <string name="imported_recommend_title">Make the audio clearer</string>
+    <string name="imported_recommend_detail">Choose an enhancement to improve speech clarity and reduce background noise</string>
+    <string name="imported_enhance">Enhance audio</string>
+    <string name="imported_trim">Trim audio</string>
+    <string name="imported_export">Save and share</string>
+    <string name="imported_library">Back to library</string>
+    <string name="imported_wave_loading">Generating waveform…</string>
+    <string name="imported_wave_retry">Waveform unavailable. Tap to retry.</string>
+    <string name="imported_trim_unsupported">This format cannot be trimmed. You can still enhance or save it.</string>
+</resources>

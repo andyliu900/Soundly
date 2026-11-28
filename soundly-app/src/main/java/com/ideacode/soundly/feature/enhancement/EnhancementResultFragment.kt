@@ -55,7 +55,7 @@ class EnhancementResultFragment : Fragment(R.layout.fragment_h6_enhancement_resu
                 if (findNavController().currentDestination?.id != R.id.enhancementResultFragment) return@collect
                 val effect = entry.value as ResultEffect.Error
                 val message = if (effect.error.code == "h6_switch_failed") R.string.h6_switch_failed else container.errorMessageMapper.messageRes(effect.error)
-                MaterialAlertDialogBuilder(android.view.ContextThemeWrapper(requireContext(), R.style.Theme_Soundly_EnhancementProgress)).setMessage(message).setPositiveButton(android.R.string.ok, null).show()
+                MaterialAlertDialogBuilder(android.view.ContextThemeWrapper(requireContext(), R.style.Theme_Soundly_EnhancementProgress)).setMessage(message).setPositiveButton(R.string.ok, null).show()
                 model.acknowledgeEffect(entry.id)
             }
         } }

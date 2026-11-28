@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i4_before">處理前</string>
+    <string name="i4_input_kept">本次使用的來源音頻仍然保留</string>
+    <string name="i4_trimmed_file">修剪音頻 · %1$s</string>
+    <string name="i4_original_audio_file">原始音頻 · %1$s</string>
+    <string name="i4_input_audio_file">來源音頻 · %1$s</string>
+    <string name="i4_enhanced_audio_file">增強音頻 · %1$s</string>
+    <string name="i4_version_duration">%1$s · %2$s</string>
+</resources>

@@ -118,6 +118,6 @@ class StorageManagementFragment : Fragment(R.layout.fragment_storage_management)
 
     private fun showOperationError(busy: Boolean = false) = MaterialAlertDialogBuilder(requireContext())
         .setMessage(if (busy) R.string.s1_storage_operation_busy else R.string.error_operation_failed)
-        .setPositiveButton(android.R.string.ok, null)
+        .setPositiveButton(R.string.ok, null)
         .show()
 }

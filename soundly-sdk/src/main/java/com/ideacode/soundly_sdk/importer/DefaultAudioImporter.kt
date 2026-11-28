@@ -30,7 +30,8 @@ internal class DefaultAudioImporter(
     private val fileStore: AudioFileStore,
     private val idGenerator: () -> String = { UUID.randomUUID().toString() },
     private val clock: () -> Long = System::currentTimeMillis,
-    private val dispatchers: SoundlyDispatchers = SoundlyDispatchers.Default
+    private val dispatchers: SoundlyDispatchers = SoundlyDispatchers.Default,
+    private val fallbackTitle: () -> String = { "Imported audio" }
 ) : AudioImporter {
 
     override suspend fun importAudio(
@@ -129,12 +130,11 @@ internal class DefaultAudioImporter(
         return withoutExtension
             .trim()
             .take(MAX_TITLE_LENGTH)
-            .ifBlank { DEFAULT_TITLE }
+            .ifBlank(fallbackTitle)
     }
 
     private companion object {
         const val MAX_TITLE_LENGTH = 120
-        const val DEFAULT_TITLE = "Imported audio"
         const val MINIMUM_FREE_BYTES = 16L * 1024L * 1024L
         val AUDIO_EXTENSIONS = setOf("wav", "wave", "m4a", "mp4", "aac", "mp3")
     }

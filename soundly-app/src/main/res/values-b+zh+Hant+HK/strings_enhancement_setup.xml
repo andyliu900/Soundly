@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">增強音頻</string>
+    <string name="setup_recommendation">推薦：自動增強</string>
+    <string name="setup_recommendation_detail">適用於大多數錄音\n平衡清晰度、噪音和整體音量</string>
+    <string name="setup_auto_detail">自動平衡清晰度、噪音和音量</string>
+    <string name="setup_speech_detail">突出説話聲，適合會議和課程</string>
+    <string name="setup_noise_detail">優先減少持續環境底噪</string>
+    <string name="setup_natural_detail">保留更多原始聲音細節</string>
+    <string name="setup_waveform_unavailable">波形暫不可用，仍可試聽</string>
+</resources>

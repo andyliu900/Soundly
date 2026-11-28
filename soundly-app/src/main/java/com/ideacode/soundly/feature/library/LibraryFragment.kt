@@ -102,7 +102,7 @@ class LibraryFragment : Fragment(R.layout.fragment_library) {
             try {
                 when (gateway.preparePlayback(project.original)) {
                     is AppResult.Success -> if (active) { ownsPlayback = true; playingProject = project.id; gateway.play() }
-                    is AppResult.Failure -> if (active) MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_playback_failed).setPositiveButton(android.R.string.ok, null).show()
+                    is AppResult.Failure -> if (active) MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_playback_failed).setPositiveButton(R.string.ok, null).show()
                 }
             } finally { preparing = false }
         }

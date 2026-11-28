@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h7_saved_title">儲存成功</string>
+    <string name="h7_source_original">原始錄音</string>
+    <string name="h7_source_input">來源版本</string>
+    <string name="h7_source_enhanced">增強版本</string>
+    <string name="h7_source_saved">錄音庫中的版本已儲存</string>
+    <string name="h7_original_kept">原始錄音仍然保留</string>
+    <string name="h7_settings">匯出設定</string>
+    <string name="h7_labeled_value">%1$s：%2$s</string>
+    <string name="h7_filename">檔名稱</string>
+    <string name="h7_filename_hint">輸入檔名</string>
+    <string name="h7_filename_help">僅修改本次檔名，字尾由所選格式決定</string>
+    <string name="h7_filename_error">請輸入合適長度的檔名，不能包含路徑、特殊符號、首尾點號或格式字尾</string>
+    <string name="h7_format">檔案格式</string>
+    <string name="h7_format_unsupported">此音訊格式暫不支援匯出。</string>
+    <string name="h7_preference_fallback">預設格式不適用於此版本，已選擇支援的格式。</string>
+    <string name="h7_destination">儲存位置</string>
+    <string name="h7_download_folder">下載/Soundly</string>
+    <string name="h7_keep_library">錄音庫中的版本會保留</string>
+    <string name="h7_keep_library_detail">儲存或分享不會覆蓋來源音訊</string>
+    <string name="h7_save">儲存到裝置</string>
+    <string name="h7_share">分享所選版本</string>
+    <string name="h7_share_detail">分享錄音庫中的所選版本（%1$s），檔名和格式可能不同</string>
+    <string name="h7_sharing">正在準備分享…</string>
+    <string name="h7_preparing">正在準備匯出…</string>
+    <string name="h7_encoding">正在轉換音訊：%1$d%%</string>
+    <string name="h7_writing">正在儲存：%1$d%%</string>
+    <string name="h7_interrupted">上次儲存中斷，請先檢查下載/Soundly 中是否已有檔案，再決定是否重試。</string>
+    <string name="h7_result_missing">無法確認之前儲存的檔案，請檢查下載資料夾後再決定是否重新儲存。</string>
+    <string name="h7_permission_error">需要儲存權限才能儲存到下載資料夾，請允許權限或前往系統設定。</string>
+    <string name="h7_open_downloads">檢視下載資料夾</string>
+    <string name="h7_permission_settings">開啟系統設定</string>
+    <string name="h7_file_saved">已儲存到裝置</string>
+    <string name="h7_saved_description">音訊檔案已儲存到下載/Soundly</string>
+    <string name="h7_duration">音訊時長</string>
+    <string name="h7_size">檔案大小</string>
+    <string name="h7_open_file">檢視已儲存檔案 · 下載/Soundly</string>
+    <string name="h7_back_library">返回錄音庫</string>
+    <string name="h7_share_failed">無法開啟分享面板，請檢查可用的分享應用程式後重試。</string>
+</resources>

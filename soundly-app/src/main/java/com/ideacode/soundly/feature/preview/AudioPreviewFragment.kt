@@ -116,7 +116,7 @@ class AudioPreviewFragment : Fragment(R.layout.fragment_audio_preview), RenamePr
                 when (val effect = entry.value) {
                     is PreviewEffect.Error -> MaterialAlertDialogBuilder(requireContext())
                         .setMessage((requireActivity().application as SoundlyApplication).appContainer.errorMessageMapper.messageRes(effect.error))
-                        .setPositiveButton(android.R.string.ok, null).show()
+                        .setPositiveButton(R.string.ok, null).show()
                     PreviewEffect.Renamed -> (childFragmentManager.findFragmentByTag("rename") as? RenameProjectDialog)?.dismissAllowingStateLoss()
                     is PreviewEffect.EnhancementStarted -> {
                         findNavController().navigate(R.id.enhancementProgressFragment, bundleOf("taskId" to effect.taskId, "projectId" to model.uiState.value.project?.id.orEmpty(), "sourceVariantId" to model.uiState.value.variant?.id.orEmpty()))
@@ -142,7 +142,7 @@ class AudioPreviewFragment : Fragment(R.layout.fragment_audio_preview), RenamePr
         val variant = model.uiState.value.variant ?: return
         if (!TrimCapabilities.supports(variant.format)) {
             MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.imported_trim_unsupported)
-                .setPositiveButton(android.R.string.ok, null).show()
+                .setPositiveButton(R.string.ok, null).show()
         } else navigateWithSource(R.id.trimFragment)
     }
 

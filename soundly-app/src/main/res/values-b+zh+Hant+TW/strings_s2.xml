@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_listening">目前試聽</string>
+    <string name="s2_enhance">建立增強版本</string>
+    <string name="s2_summary">%1$s · %2$s · %3$s</string>
+    <string name="s2_filter_all">全部</string>
+    <string name="s2_filter_enhanced">已增強</string>
+    <string name="s2_filter_recorded">原始錄音</string>
+    <string name="s2_filter_imported">已匯入</string>
+    <string name="s2_no_results">沒有找到符合條件的音訊</string>
+    <string name="s2_library_play">試聽原始音訊</string>
+    <string name="s2_library_pause">暫停試聽</string>
+    <string name="s2_delete_description">專案內的錄音、版本和標記將被刪除，刪除後無法復原。</string>
+    <string name="s2_export_kept">已匯出到裝置的檔案不受影響</string>
+    <string name="s2_keep_project">保留專案</string>
+    <string name="s2_delete_summary">%1$s\n%2$s · %3$s · %4$s</string>
+    <string name="s5_cancel_details">%1$s · 目前進度 %2$d%%</string>
+</resources>

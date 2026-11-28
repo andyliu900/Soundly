@@ -1,15 +1,17 @@
 package com.ideacode.soundly.feature.settings
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 
 class FeedbackDraftTest {
     @Test fun diagnosticsAreIncludedOnlyAfterOptIn() {
-        assertEquals("问题描述", FeedbackDraft.body("问题描述", false, "1.0", "13", "Device"))
-        val optedIn = FeedbackDraft.body("问题描述", true, "1.0", "13", "Device")
-        assertTrue(optedIn.contains("Version: 1.0"))
-        assertTrue(optedIn.contains("Android: 13"))
-        assertTrue(optedIn.contains("Device: Device"))
+        val message = "问题描述"
+        assertEquals(message, FeedbackDraft.body(message, false) {
+            fail("Diagnostics should not be formatted without consent")
+            ""
+        })
+        val diagnostics = "版本：1.0\nAndroid：13\n设备：Device"
+        assertEquals("$message\n\n$diagnostics", FeedbackDraft.body(message, true) { diagnostics })
     }
 }

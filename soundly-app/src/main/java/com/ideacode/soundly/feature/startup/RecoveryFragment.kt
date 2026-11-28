@@ -42,7 +42,7 @@ class RecoveryFragment : Fragment(R.layout.fragment_recovery) {
         b.recoverySave.setOnClickListener { viewModel.dispatch(RecoveryAction.Save) }
         b.recoveryDiscard.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.h4_recovery_confirm)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.h4_discard_confirm) { _, _ -> viewModel.dispatch(RecoveryAction.Discard) }.show()
         }
         viewLifecycleOwner.lifecycleScope.launch { viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -54,10 +54,10 @@ class RecoveryFragment : Fragment(R.layout.fragment_recovery) {
                 b.recoveryRetry.isVisible = s.error
                 b.recoveryRecordingTitle.text = s.session?.title ?: getString(R.string.h4_recovery_unknown_title)
                 b.recoveryDetails.text = s.session?.let { session ->
-                    listOfNotNull(session.scene?.let { getString(SceneLabels.name(it)) }, session.format?.name,
-                        session.markerCount?.let { getString(R.string.h4_marker_count, it) }).joinToString(" · ")
+                    listOfNotNull(session.scene?.let { getString(SceneLabels.name(it)) }, session.format?.let { DisplayFormat.audioFormat(requireContext(), it) },
+                        session.markerCount?.let { resources.getQuantityString(R.plurals.h4_marker_count, it, it) }).joinToString(" · ")
                 }.orEmpty()
-                b.recoveryInfo.text = s.session?.let { getString(R.string.h4_recovery_info, DisplayFormat.durationMillis(it.recordedDurationMs), DisplayFormat.byteSize(it.recordedBytes)) } ?: ""
+                b.recoveryInfo.text = s.session?.let { getString(R.string.h4_recovery_info, DisplayFormat.durationMillis(it.recordedDurationMs), DisplayFormat.byteSize(requireContext(), it.recordedBytes)) } ?: ""
                 b.recoveryMessage.text = when { s.busy -> getString(R.string.h4_recovery_working); s.error -> getString(R.string.error_operation_failed); !s.loading && s.session == null -> getString(R.string.h4_recovery_missing); else -> "" }
             }
         } }
@@ -68,7 +68,7 @@ class RecoveryFragment : Fragment(R.layout.fragment_recovery) {
                 if (nav.currentDestination?.id != R.id.recoveryFragment) return@collect
                 when (val effect = entry.value) {
                     RecoveryEffect.Home -> goHome(completed = true)
-                    is RecoveryEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(android.R.string.ok, null).show()
+                    is RecoveryEffect.Error -> MaterialAlertDialogBuilder(requireContext()).setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(R.string.ok, null).show()
                     is RecoveryEffect.Preview -> {
                         nav.navigate(R.id.audioPreviewFragment, bundleOf("projectId" to effect.result.projectId, "variantId" to effect.result.originalVariantId),
                             navOptions { popUpTo(R.id.recoveryFragment) { inclusive = true } })

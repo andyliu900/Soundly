@@ -2,6 +2,8 @@ package com.ideacode.soundly_sdk.importer
 
 import android.content.ContentResolver
 import android.content.Context
+import androidx.core.content.ContextCompat
+import com.ideacode.soundly_sdk.R
 import android.database.Cursor
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -72,8 +74,8 @@ internal class AndroidAudioMetadataReader(
 
             val displayName = document.displayName
                 ?.takeIf { it.isNotBlank() }
-                ?: source.lastPathSegment?.substringAfterLast('/')
-                ?: DEFAULT_DISPLAY_NAME
+                ?: source.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+                ?: ContextCompat.getString(context, R.string.soundly_imported_audio_title)
             val size = document.size
                 ?.takeIf { it >= 0L }
                 ?: resolver.openAssetFileDescriptor(source, "r")?.use { it.length }
@@ -158,7 +160,6 @@ internal class AndroidAudioMetadataReader(
     )
 
     private companion object {
-        const val DEFAULT_DISPLAY_NAME = "Imported audio"
         const val DEFAULT_MIME = "application/octet-stream"
         const val UNKNOWN_SIZE = 0L
         const val UNKNOWN_DURATION_US = 0L

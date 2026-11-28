@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_importing">Importing…</string>
+    <string name="library_import_interrupted">Could not verify the previous import. Check the library for the project before choosing the file again.</string>
+    <string name="library_import_failed_check">%1$s\n\nIf the import started, check the library before choosing the file again.</string>
+    <string name="import_title">Import audio</string>
+    <string name="import_select_message">Choose an audio file to import</string>
+    <string name="import_select">Choose audio</string>
+    <string name="import_working">Importing audio. Please wait.</string>
+    <string name="import_interrupted">The previous import did not finish. Choose the audio again.</string>
+    <string name="import_uncertain">Could not verify the previous import. Try checking again.</string>
+    <string name="import_check_again">Check again</string>
+    <string name="import_journal_failed">Could not save the import status. Check device storage and try again.</string>
+</resources>

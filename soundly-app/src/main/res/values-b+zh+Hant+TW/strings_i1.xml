@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_importing">正在匯入…</string>
+    <string name="library_import_interrupted">上次匯入的結果暫時無法確認。請先檢查錄音庫，確認沒有產生專案後再重新選擇檔案。</string>
+    <string name="library_import_failed_check">%1$s\n\n如果匯入已經開始，請先檢查錄音庫，再決定是否重新選擇檔案。</string>
+    <string name="import_title">匯入音訊</string>
+    <string name="import_select_message">選擇要匯入的音訊檔案</string>
+    <string name="import_select">選擇音訊</string>
+    <string name="import_working">正在匯入音訊，請稍候</string>
+    <string name="import_interrupted">上次匯入未完成，請重新選擇音訊。</string>
+    <string name="import_uncertain">暫時無法確認上次匯入的結果，請重試確認。</string>
+    <string name="import_check_again">重新確認</string>
+    <string name="import_journal_failed">無法儲存匯入狀態，請檢查裝置儲存後重試。</string>
+</resources>

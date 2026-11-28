@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="soundly_recording_channel_name">Soundly 錄音</string>
+    <string name="soundly_recording_channel_description">錄音期間顯示控制按鈕</string>
+    <string name="soundly_recording_notification_title">正在錄音</string>
+    <string name="soundly_recording_paused">錄音已暫停</string>
+    <string name="soundly_recording_interrupted">錄音已中斷</string>
+    <string name="soundly_recording_pause">暫停</string>
+    <string name="soundly_recording_resume">繼續</string>
+    <string name="soundly_recording_stop">停止並儲存</string>
+    <string name="soundly_recording_finalizing">正在儲存錄音…</string>
+    <string name="soundly_imported_audio_title">匯入音訊</string>
+</resources>

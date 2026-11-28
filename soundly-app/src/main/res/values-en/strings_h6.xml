@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="h6_choose">Choose an enhancement</string>
+    <string name="h6_auto_description">Automatically adjusts tone and dynamics and attempts to reduce background noise</string>
+    <string name="h6_speech_description">Focuses on improving speech clarity</string>
+    <string name="h6_noise_description">Focuses on reducing noise</string>
+    <string name="h6_natural_description">Focuses on keeping the sound natural</string>
+    <string name="h6_source_missing">Audio version not found. Return to the library.</string>
+    <string name="h6_local">Audio is processed on this device. The source audio is kept.</string>
+    <string name="h6_stage_preparing">Preparing</string>
+    <string name="h6_stage_loading">Reading audio</string>
+    <string name="h6_stage_analyzing">Analyzing audio</string>
+    <string name="h6_stage_recommending">Choosing how to process audio</string>
+    <string name="h6_stage_processing">Processing audio</string>
+    <string name="h6_stage_writing">Writing audio</string>
+    <string name="h6_stage_saving">Saving version</string>
+    <string name="h6_percent">%1$d%%</string>
+    <string name="h6_running">Enhancing audio</string>
+    <string name="h6_processing">Processing. Please wait.</string>
+    <string name="h6_cancelling">Canceling…</string>
+    <string name="h6_unknown">Enhancement was interrupted or is unavailable. The source audio was kept. Check the library for an enhanced version.</string>
+    <string name="h6_failed">Enhancement could not be completed</string>
+    <string name="h6_failed_description">The source audio was kept. Check the library for an enhanced version.</string>
+    <string name="h6_original">View source audio</string>
+    <string name="h6_change_mode">Enhancement options</string>
+    <string name="h6_continue">Continue enhancing</string>
+    <string name="h6_cancel_failed">Could not cancel. Try again or wait for the task to finish.</string>
+    <string name="h6_saved">Enhanced version saved</string>
+    <string name="h6_saved_description">The source audio is kept</string>
+    <string name="h6_compare">Compare versions</string>
+    <string name="h6_input">Source version</string>
+    <string name="h6_output">Enhanced version</string>
+    <string name="h6_effect">Enhancement applied</string>
+    <string name="h6_mode">Enhancement: %1$s</string>
+    <string name="h6_selected_format">Current version: %1$s · %2$s</string>
+    <string name="h6_new_version">Create another version</string>
+    <string name="h6_switch_failed">Could not switch versions. Try again.</string>
+    <string name="h6_unknown_preset">Other enhancement</string>
+    <string name="h6_operation_failed">Could not complete the action. Try again.</string>
+</resources>

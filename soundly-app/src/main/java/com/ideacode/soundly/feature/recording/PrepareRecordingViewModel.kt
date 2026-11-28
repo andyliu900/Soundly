@@ -1,10 +1,13 @@
 package com.ideacode.soundly.feature.recording
 
+import android.content.Context
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AbstractSavedStateViewModelFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.savedstate.SavedStateRegistryOwner
+import com.ideacode.soundly.R
 import com.ideacode.soundly.app.AppContainer
 import com.ideacode.soundly.common.error.AppError
 import com.ideacode.soundly.common.error.AppResult
@@ -16,7 +19,12 @@ import com.ideacode.soundly.domain.mainflow.RecordingDraft
 import com.ideacode.soundly_sdk.api.model.domain.RecordingScene
 import com.ideacode.soundly_sdk.api.model.recording.RecordingConfig
 import com.ideacode.soundly_sdk.api.model.recording.RecordingQuality
+import com.ideacode.soundly_sdk.api.model.settings.RecordingNamingStrategy
 import com.ideacode.soundly_sdk.api.model.settings.SoundlySettings
+import com.ideacode.soundly_sdk.api.model.settings.createRecordingTitle
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -40,6 +48,7 @@ sealed interface PrepareEffect : UiEffect {
 class PrepareRecordingViewModel(
     private val saved: SavedStateHandle,
     private val settings: () -> Flow<SoundlySettings>,
+    private val defaultTitle: (SoundlySettings, Long) -> String = SoundlySettings::createRecordingTitle,
     private val startRecording: suspend (RecordingConfig) -> AppResult<Unit>
 ) : StateActionViewModel<PrepareUiState, PrepareAction, PrepareEffect>(PrepareUiState()) {
     init { load() }
@@ -85,7 +94,7 @@ class PrepareRecordingViewModel(
         val defaults = current.defaults ?: return
         if (current.busy || current.loading) return
         val config = RecordingDraft(sceneOverride = current.scene, qualityOverride = current.quality)
-            .toConfig(defaults, System.currentTimeMillis())
+            .toConfig(defaults, System.currentTimeMillis(), defaultTitle)
         updateState { it.copy(busy = true) }
         viewModelScope.launch {
             try {
@@ -101,13 +110,22 @@ class PrepareRecordingViewModel(
     companion object {
         private const val SCENE = "prepare_scene"
         private const val QUALITY = "prepare_quality"
-        fun factory(owner: SavedStateRegistryOwner, args: android.os.Bundle?, container: AppContainer) =
+        fun factory(owner: SavedStateRegistryOwner, args: android.os.Bundle?, container: AppContainer, context: Context) =
             object : AbstractSavedStateViewModelFactory(owner, args) {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(key: String, modelClass: Class<T>, handle: SavedStateHandle): T {
                     require(modelClass == PrepareRecordingViewModel::class.java)
                     val useCase = StartRecordingUseCase(container.recordingGateway)
-                    return PrepareRecordingViewModel(handle, container.settingsStorageGateway::observeSettings, useCase::invoke) as T
+                    val appContext = context.applicationContext
+                    return PrepareRecordingViewModel(handle, container.settingsStorageGateway::observeSettings,
+                        { settings, timestamp ->
+                            val suffix = when (settings.namingStrategy) {
+                                RecordingNamingStrategy.DATE_TIME ->
+                                    SimpleDateFormat("yyyy-MM-dd HH-mm", Locale.ROOT).format(Date(timestamp))
+                                RecordingNamingStrategy.TIMESTAMP -> timestamp.toString()
+                            }
+                            ContextCompat.getContextForLanguage(appContext).getString(R.string.recording_default_title, suffix)
+                        }, useCase::invoke) as T
                 }
             }
     }

@@ -1,6 +1,8 @@
 package com.ideacode.soundly_sdk.api
 
 import android.content.Context
+import androidx.core.content.ContextCompat
+import com.ideacode.soundly_sdk.R
 import com.ideacode.soundly_sdk.core.ai.decision.DefaultPresetDecisionEngine
 import com.ideacode.soundly_sdk.core.ai.decision.PresetDecisionEngine
 import com.ideacode.soundly_sdk.core.audio.analyze.DefaultAudioAnalyzer
@@ -174,15 +176,17 @@ private class SdkContainer(
     private val storageOperationGate = StorageOperationGate()
 
     internal val audioImporter by lazy {
+        val fallbackTitle = { ContextCompat.getString(appContext, R.string.soundly_imported_audio_title) }
         val legacy = DefaultAudioImporter(
             contentResolver = appContext.contentResolver,
             metadataReader = audioMetadataReader,
             projects = projectRepository,
             fileStore = audioFileStore,
-            dispatchers = dispatchers
+            dispatchers = dispatchers,
+            fallbackTitle = fallbackTitle
         )
         val importer = com.ideacode.soundly_sdk.importer.RecoverableAudioImporter(
-            legacy, appContext.contentResolver, audioMetadataReader, database.audioProjectDao(), audioFileStore
+            legacy, appContext.contentResolver, audioMetadataReader, database.audioProjectDao(), audioFileStore, fallbackTitle
         )
         GuardedImporter(importer, storageOperationGate)
     }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_recent">最近錄音</string>
+    <string name="library_empty_title">還沒有錄音</string>
+    <string name="library_empty_description">開始第一段錄音，或匯入現有音訊\n你的錄音會儲存在這裡</string>
+    <string name="library_no_results_description">試試其他搜尋詞或篩選條件</string>
+    <string name="library_unenhanced">尚未增強</string>
+    <string name="library_imported_unenhanced">%1$s · 尚未增強</string>
+    <string name="library_record_fab">開始錄音</string>
+    <string name="library_import_existing">匯入現有音訊</string>
+</resources>

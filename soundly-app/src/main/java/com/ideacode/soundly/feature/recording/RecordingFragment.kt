@@ -72,7 +72,7 @@ class RecordingFragment : Fragment(R.layout.fragment_recording) {
                     if (low) {
                         val result = container.settingsStorageGateway.storageSnapshot()
                         if (result is AppResult.Success) {
-                            b.recordingProblemSpace.text = getString(R.string.s1_available_space, DisplayFormat.byteSize(result.value.availableBytes))
+                            b.recordingProblemSpace.text = getString(R.string.s1_available_space, DisplayFormat.byteSize(requireContext(), result.value.availableBytes))
                             b.recordingProblemSpace.isVisible = true
                         }
                     }
@@ -93,7 +93,7 @@ class RecordingFragment : Fragment(R.layout.fragment_recording) {
                         nav.navigate(R.id.homeFragment, null, navOptions { popUpTo(R.id.recordingFragment) { inclusive = true } })
                     }
                     is RecordingEffect.Error -> MaterialAlertDialogBuilder(requireContext())
-                        .setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(android.R.string.ok, null).show()
+                        .setMessage(container.errorMessageMapper.messageRes(effect.error)).setPositiveButton(R.string.ok, null).show()
                 }
                 viewModel.acknowledgeEffect(entry.id)
             }
@@ -104,7 +104,7 @@ class RecordingFragment : Fragment(R.layout.fragment_recording) {
                 if (error != null && findNavController().currentDestination?.id == R.id.recordingFragment) {
                     guard.clearFailure()
                     MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.s1_background_pause_failed)
-                        .setPositiveButton(android.R.string.ok, null).show()
+                        .setPositiveButton(R.string.ok, null).show()
                 }
             }
         } }
@@ -117,7 +117,7 @@ class RecordingFragment : Fragment(R.layout.fragment_recording) {
         val failed = state is RecordingState.Failed
         val finalizing = state is RecordingState.Finalizing
         b.recordingDuration.text = DisplayFormat.durationMillis(ui.durationMs, true)
-        b.recordingMetadata.text = getString(R.string.h4_bytes, DisplayFormat.byteSize(ui.recordedBytes))
+        b.recordingMetadata.text = getString(R.string.h4_bytes, DisplayFormat.byteSize(requireContext(), ui.recordedBytes))
         setTopAppBarTitle(R.id.recordingFragment, when { finalizing -> R.string.h4_finalizing; failed -> R.string.h4_failed; interrupted -> R.string.h4_interrupted; paused -> R.string.h4_paused; else -> R.string.h4_recording })
         b.recordingStatus.setText(when { finalizing -> R.string.h4_finalizing; failed -> R.string.h4_failed; interrupted -> R.string.h4_interrupted_status; paused -> R.string.h4_paused_status; else -> R.string.h4_recording_status })
         b.recordingConfig.text = ui.config?.let { config -> getString(R.string.h4_details, getString(SceneLabels.name(config.scene)),
@@ -127,12 +127,15 @@ class RecordingFragment : Fragment(R.layout.fragment_recording) {
         b.recordingLatestMarker.isVisible = last != null
         if (last != null) b.recordingLatestMarker.text = getString(R.string.h4_marker_latest, ui.markers.size, DisplayFormat.durationMillis(last.positionMs))
         b.recordingMarkers.isVisible = ui.markers.isNotEmpty()
-        if (ui.markers.isNotEmpty()) b.recordingMarkers.text = getString(R.string.h4_marker_count, ui.markers.size)
+        val markerCount = ui.markers.size
+        if (markerCount > 0) {
+            b.recordingMarkers.text = resources.getQuantityString(R.plurals.h4_marker_count, markerCount, markerCount)
+        }
         b.recordingControls.isVisible = !interrupted && !failed
         b.recordingProblem.isVisible = interrupted || failed
         val lowStorage = (state as? RecordingState.Interrupted)?.reason == RecordingInterruptionReason.INSUFFICIENT_STORAGE
         b.recordingProblemTitle.setText(if (lowStorage) R.string.s1_storage_title else if (failed) R.string.h4_failed else R.string.s1_interrupted_title)
-        b.recordingProblemRetained.text = getString(R.string.s1_retained, DisplayFormat.byteSize(ui.recordedBytes))
+        b.recordingProblemRetained.text = getString(R.string.s1_retained, DisplayFormat.byteSize(requireContext(), ui.recordedBytes))
         b.recordingProgress.isVisible = ui.busy || finalizing
         b.recordingMarker.isEnabled = active && !ui.busy
         b.recordingMarker.alpha = if (b.recordingMarker.isEnabled) 1f else .4f
@@ -172,7 +175,7 @@ class DiscardRecordingDialog : DialogFragment() {
         val model = (requireParentFragment() as RecordingFragment).viewModel
         val state = model.uiState.value
         val binding = DialogDiscardRecordingBinding.inflate(layoutInflater)
-        binding.discardDetails.text = getString(R.string.s1_discard_details, DisplayFormat.durationMillis(state.durationMs, true), DisplayFormat.byteSize(state.recordedBytes))
+        binding.discardDetails.text = getString(R.string.s1_discard_details, DisplayFormat.durationMillis(state.durationMs, true), DisplayFormat.byteSize(requireContext(), state.recordedBytes))
         val dialog = MaterialAlertDialogBuilder(requireContext()).setView(binding.root).create()
         binding.discardReturn.setOnClickListener { model.clearDiscardConfirmation(); dismiss() }
         binding.discardConfirm.setOnClickListener { model.dispatch(RecordingAction.Discard); dismiss() }

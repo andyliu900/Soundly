@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_recent">Recent recordings</string>
+    <string name="library_empty_title">No recordings yet</string>
+    <string name="library_empty_description">Record or import audio to add it to your library</string>
+    <string name="library_no_results_description">Try another search or filter</string>
+    <string name="library_unenhanced">Not enhanced</string>
+    <string name="library_imported_unenhanced">%1$s · Not enhanced</string>
+    <string name="library_record_fab">Start recording</string>
+    <string name="library_import_existing">Import existing audio</string>
+</resources>

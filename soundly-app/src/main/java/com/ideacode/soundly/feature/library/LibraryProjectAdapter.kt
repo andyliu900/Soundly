@@ -11,7 +11,6 @@ import com.ideacode.soundly.common.ui.DisplayFormat
 import com.ideacode.soundly.R
 import com.ideacode.soundly_sdk.api.model.domain.AudioSourceType
 import com.ideacode.soundly_sdk.api.model.domain.VariantType
-import android.text.format.DateUtils
 import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 
@@ -43,11 +42,11 @@ class LibraryProjectAdapter(
             projectBadge.setText(if (enhanced > 0) R.string.s2_filter_enhanced else if (imported) R.string.s2_filter_imported else R.string.s2_filter_recorded)
             projectBadge.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, if (enhanced > 0) R.color.library_icon_enhanced_bg else R.color.library_icon_bg))
             projectBadge.setTextColor(ContextCompat.getColor(context, if (enhanced > 0) R.color.library_badge_enhanced_text else R.color.library_badge_text))
-            projectDate.text = DateUtils.getRelativeTimeSpanString(project.createdAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE)
+            projectDate.text = DisplayFormat.relativeDate(context, project.createdAt)
             projectDuration.text = DisplayFormat.durationMillis(project.original.durationMs)
             projectDetails.text = when {
-                enhanced > 0 -> context.getString(R.string.library_enhanced_versions, enhanced)
-                imported -> context.getString(R.string.library_imported_unenhanced, project.original.format.name)
+                enhanced > 0 -> context.resources.getQuantityString(R.plurals.library_enhanced_versions, enhanced, enhanced)
+                imported -> context.getString(R.string.library_imported_unenhanced, DisplayFormat.audioFormat(context, project.original.format))
                 else -> context.getString(R.string.library_unenhanced)
             }
             root.setOnClickListener { onProjectClick(project) }

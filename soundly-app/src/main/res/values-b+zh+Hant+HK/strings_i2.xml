@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="imported_preview_title">導入音頻預覽</string>
+    <string name="imported_saved_title">音頻已導入</string>
+    <string name="imported_saved_detail">已儲存到錄音庫，可隨時查看</string>
+    <string name="imported_badge">已導入</string>
+    <string name="imported_source_name">來源檔案：%1$s</string>
+    <string name="imported_source_unknown">來源檔案名稱不可用</string>
+    <string name="imported_original_title">原始音頻 · 尚未增強</string>
+    <string name="imported_original_detail">導入檔案已作為項目的原始版本保留</string>
+    <string name="imported_other_title">目前選擇的版本</string>
+    <string name="imported_trimmed_title">修剪版本</string>
+    <string name="imported_enhanced_title">增強版本</string>
+    <string name="imported_other_detail">操作將應用於目前版本，原始音頻仍保留</string>
+    <string name="imported_recommend_title">讓聲音更清楚</string>
+    <string name="imported_recommend_detail">可選擇增強方式，改善人聲清晰度與背景噪音</string>
+    <string name="imported_enhance">增強音頻</string>
+    <string name="imported_trim">修剪音訊</string>
+    <string name="imported_export">儲存與分享</string>
+    <string name="imported_library">返回錄音庫</string>
+    <string name="imported_wave_loading">正在產生波形…</string>
+    <string name="imported_wave_retry">波形不可用，點按重試</string>
+    <string name="imported_trim_unsupported">目前音頻格式暫不支持修剪，可繼續增強或儲存。</string>
+</resources>

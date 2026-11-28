@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i3_select_title">選擇保留的片段</string>
+    <string name="i3_select_hint">拖動兩端手柄，調整音訊的起點和終點</string>
+    <string name="i3_range_description">選擇保留片段的起點和終點</string>
+    <string name="i3_source">%1$s · %2$s · %3$s</string>
+    <string name="i3_original">原始音訊</string>
+    <string name="i3_trimmed">修剪版本</string>
+    <string name="i3_enhanced">增強版本</string>
+    <string name="i3_start_value">起點\n%1$s</string>
+    <string name="i3_end_value">終點\n%1$s</string>
+    <string name="i3_retained">保留時長 · %1$s</string>
+    <string name="i3_preview">試聽選取片段</string>
+    <string name="i3_pause">暫停試聽</string>
+    <string name="i3_keep_original">修剪後將儲存為新版本，原始音訊會保留</string>
+    <string name="i3_applying">正在修剪音訊…</string>
+    <string name="i3_wave_loading">正在產生波形…</string>
+    <string name="i3_wave_retry">波形不可用，點選重試</string>
+    <string name="i3_invalid_range">起點必須早於終點，且不能超出音訊時長。</string>
+    <string name="i3_time_hint">輸入時間，如 01:25 或 01:25.500</string>
+    <string name="i3_time_invalid">請輸入有效時間，且保持起點早於終點。</string>
+    <string name="i3_uncertain_title">確認上次修剪結果</string>
+    <string name="i3_uncertain_message">上次修剪的結果暫時無法確認。請先檢查錄音庫中的專案，避免重複建立版本。</string>
+    <string name="i3_check_library">檢視錄音庫</string>
+    <string name="i3_continue_editing">繼續編輯</string>
+    <string name="i3_continue_warning">確認已檢查錄音庫？繼續後再次應用可能建立新的修剪版本。</string>
+    <string name="i3_continue_confirm">已檢查，繼續</string>
+</resources>

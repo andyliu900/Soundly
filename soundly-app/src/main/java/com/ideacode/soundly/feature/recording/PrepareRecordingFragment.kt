@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 /** F07. Permission and system UI are kept outside the recording state machine. */
 class PrepareRecordingFragment : Fragment(R.layout.fragment_prepare_recording) {
     private val container get() = (requireActivity().application as SoundlyApplication).appContainer
-    private val viewModel: PrepareRecordingViewModel by viewModels { PrepareRecordingViewModel.factory(this, arguments, container) }
+    private val viewModel: PrepareRecordingViewModel by viewModels { PrepareRecordingViewModel.factory(this, arguments, container, requireContext()) }
     private var pendingStart = false
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         if (pendingStart) { pendingStart = false; startIfPermitted() }
@@ -60,7 +60,7 @@ class PrepareRecordingFragment : Fragment(R.layout.fragment_prepare_recording) {
             MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.prepare_quality)
                 .setSingleChoiceItems(qualities.map { getString(qualityLabel(it)) }.toTypedArray(), current) { dialog, which ->
                     viewModel.dispatch(PrepareAction.Quality(qualities[which])); dialog.dismiss()
-                }.setNegativeButton(android.R.string.cancel, null).show()
+                }.setNegativeButton(R.string.cancel, null).show()
         }
         binding.prepareStart.setOnClickListener {
             if (!hasMicrophonePermission()) MicrophonePermissionController.get(childFragmentManager).begin()
@@ -143,7 +143,7 @@ class PrepareRecordingFragment : Fragment(R.layout.fragment_prepare_recording) {
         } else startIfPermitted()
     }
     private fun showError(message: Int) {
-        MaterialAlertDialogBuilder(requireContext()).setMessage(message).setPositiveButton(android.R.string.ok, null).show()
+        MaterialAlertDialogBuilder(requireContext()).setMessage(message).setPositiveButton(R.string.ok, null).show()
     }
     private var loadDialogShown = false
     private fun showLoadError() {
@@ -151,7 +151,7 @@ class PrepareRecordingFragment : Fragment(R.layout.fragment_prepare_recording) {
         loadDialogShown = true
         MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.prepare_load_failed)
             .setPositiveButton(R.string.foundation_retry) { _, _ -> viewModel.dispatch(PrepareAction.Load) }
-            .setNegativeButton(android.R.string.cancel) { _, _ -> findNavController().navigateUp() }
+            .setNegativeButton(R.string.cancel) { _, _ -> findNavController().navigateUp() }
             .setOnDismissListener { loadDialogShown = false }.show()
     }
     private fun qualityLabel(quality: RecordingQuality) = if (quality == RecordingQuality.HIGH) R.string.quality_high else R.string.quality_standard

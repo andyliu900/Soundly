@@ -41,7 +41,7 @@ class EnhancementSetupFixtureActivity : AppCompatActivity() {
         root.applySoundlyInsets(consume = true)
         applyEnhancementAppearance(root, toolbar, false, compactToolbar = true)
         val original = AudioVariant("", PresetOption.RAW, true, 44100, 1, 1_726_000, id = "fixture-original", format = AudioFormat.M4A)
-        val project = AudioProject("fixture", "产品周会", AudioSourceType.RECORDED, RecordingScene.MEETING, original, createdAt = 0, updatedAt = 0)
+        val project = AudioProject("fixture", getString(R.string.fixture_project_title), AudioSourceType.RECORDED, RecordingScene.MEETING, original, createdAt = 0, updatedAt = 0)
         val samples = (0 until 40).map { i -> (.18f + .75f * abs(sin(i * .35f))).coerceIn(0f, 1f) }
         var start = EnhancementStartState(selected = EnhancementMode.AUTO)
         var source = PreviewState(loading = false, project = project, variant = original, waveform = samples)

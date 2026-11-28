@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enhancement_progress_caption">增強進度</string>
+    <string name="enhancement_progress_subtitle">正在處理音頻，請稍候</string>
+    <string name="enhancement_progress_mode_label">增強方式</string>
+    <string name="enhancement_progress_processing">處理中</string>
+    <string name="enhancement_progress_local">音頻將在本機處理，來源音頻不會被覆蓋</string>
+    <string name="enhancement_progress_cancel_note">取消後，來源音頻仍會保留</string>
+    <string name="enhancement_progress_accessibility">增強進度 %1$d%%，%2$s</string>
+    <string name="enhancement_progress_stage_wait">%1$s，請稍候</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Enhance audio</string>
+    <string name="setup_recommendation">Recommended: Auto enhance</string>
+    <string name="setup_recommendation_detail">Works for most recordings\nBalances clarity, noise, and volume</string>
+    <string name="setup_auto_detail">Automatically balances clarity, noise, and volume</string>
+    <string name="setup_speech_detail">Brings out voices in meetings and classes</string>
+    <string name="setup_noise_detail">Focuses on reducing steady background noise</string>
+    <string name="setup_natural_detail">Preserves more detail from the original</string>
+    <string name="setup_waveform_unavailable">Waveform unavailable. You can still listen.</string>
+</resources>

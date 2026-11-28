@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gallery_title">Soundly 組件預覽</string>
+    <string name="gallery_subtitle">僅調試版本可見，用於檢查主題、播放器和狀態樣式。</string>
+    <string name="gallery_player">播放器與波形示例</string>
+    <string name="gallery_input">錄音名稱</string>
+    <string name="gallery_show_loading">顯示加載狀態</string>
+    <string name="gallery_show_error">顯示錯誤狀態</string>
+    <string name="gallery_toggle_theme">切換淺色 / 深色</string>
+    <string name="gallery_loading">正在加載音頻…</string>
+    <string name="gallery_error">暫時無法加載音頻，請重試。</string>
+    <string name="gallery_show_dialog">顯示確認彈窗</string>
+    <string name="gallery_show_sheet">顯示底部彈層</string>
+    <string name="gallery_dialog_message">這是調試版的確認彈窗示例。</string>
+    <string name="gallery_sheet_title">選擇錄音場景</string>
+    <string name="gallery_sheet_body">場景選擇彈層的公共樣式示例。</string>
+    <string name="gallery_close">關閉</string>
+    <string name="fixture_documents_title">Soundly I6 測試</string>
+    <string name="fixture_project_title">產品週會</string>
+    <string name="fixture_marker_budget">產品預算</string>
+    <string name="fixture_marker_feedback">用戶意見回饋</string>
+</resources>

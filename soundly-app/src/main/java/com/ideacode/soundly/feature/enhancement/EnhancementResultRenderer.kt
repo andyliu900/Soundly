@@ -3,6 +3,7 @@ package com.ideacode.soundly.feature.enhancement
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.ideacode.soundly.R
+import com.ideacode.soundly.common.ui.DisplayFormat
 import com.ideacode.soundly.common.ui.audio.AudioPlayerUiState
 import com.ideacode.soundly.databinding.FragmentH6EnhancementResultBinding
 import com.ideacode.soundly.domain.mainflow.EnhancementMode
@@ -79,6 +80,6 @@ class EnhancementResultRenderer(private val b: FragmentH6EnhancementResultBindin
             originalRecording -> R.string.enhancement_result_original_file
             variant.isOriginal -> R.string.i4_original_audio_file
             else -> R.string.i4_input_audio_file
-        }, variant.format.name)
+        }, DisplayFormat.audioFormat(context, variant.format))
     }
 }

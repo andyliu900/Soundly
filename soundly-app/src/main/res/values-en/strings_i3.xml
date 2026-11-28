@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i3_select_title">Select what to keep</string>
+    <string name="i3_select_hint">Drag the handles to set the start and end points</string>
+    <string name="i3_range_description">Select the start and end of the section to keep</string>
+    <string name="i3_source">%1$s · %2$s · %3$s</string>
+    <string name="i3_original">Original audio</string>
+    <string name="i3_trimmed">Trimmed version</string>
+    <string name="i3_enhanced">Enhanced version</string>
+    <string name="i3_start_value">Start\n%1$s</string>
+    <string name="i3_end_value">End\n%1$s</string>
+    <string name="i3_retained">Duration to keep · %1$s</string>
+    <string name="i3_preview">Play selection</string>
+    <string name="i3_pause">Pause preview</string>
+    <string name="i3_keep_original">Trimming creates a new version and keeps the original audio</string>
+    <string name="i3_applying">Applying trim…</string>
+    <string name="i3_wave_loading">Generating waveform…</string>
+    <string name="i3_wave_retry">Waveform unavailable. Tap to retry.</string>
+    <string name="i3_invalid_range">Set the start before the end and keep both within the audio duration.</string>
+    <string name="i3_time_hint">Enter a time, such as 01:25 or 01:25.500</string>
+    <string name="i3_time_invalid">Enter a valid time and keep the start before the end.</string>
+    <string name="i3_uncertain_title">Check previous trim</string>
+    <string name="i3_uncertain_message">Could not verify the previous trim. Check the project in your library to avoid creating a duplicate version.</string>
+    <string name="i3_check_library">Open library</string>
+    <string name="i3_continue_editing">Keep editing</string>
+    <string name="i3_continue_warning">Have you checked the library? Applying the trim again may create another version.</string>
+    <string name="i3_continue_confirm">Checked, continue</string>
+</resources>

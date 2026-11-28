@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i4_before">Before enhancement</string>
+    <string name="i4_input_kept">The source audio is kept</string>
+    <string name="i4_trimmed_file">Trimmed audio · %1$s</string>
+    <string name="i4_original_audio_file">Original audio · %1$s</string>
+    <string name="i4_input_audio_file">Source audio · %1$s</string>
+    <string name="i4_enhanced_audio_file">Enhanced audio · %1$s</string>
+    <string name="i4_version_duration">%1$s · %2$s</string>
+</resources>

@@ -71,5 +71,5 @@ class RecordingSettingsFragment : Fragment(R.layout.fragment_recording_settings)
     }
     override fun onDestroyView() { binding = null; current = null; saving = false; super.onDestroyView() }
     private fun adapter(values: List<String>) = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, values)
-    private fun showError() { MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(android.R.string.ok, null).show() }
+    private fun showError() { MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.error_operation_failed).setPositiveButton(R.string.ok, null).show() }
 }
