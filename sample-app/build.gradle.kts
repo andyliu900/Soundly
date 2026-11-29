@@ -51,12 +51,16 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("ideacode")
+            if (keystoreFile.exists()) {
+                signingConfig = signingConfigs.getByName("ideacode")
+            }
             isDebuggable = true
         }
 
         release {
-            signingConfig = signingConfigs.getByName("ideacode")
+            if (keystoreFile.exists()) {
+                signingConfig = signingConfigs.getByName("ideacode")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
 
